@@ -21,6 +21,10 @@ sealed class AppRoute(val route: String) {
     // ---- Internal routes (no bottom navigation) ----
     /** TODO: temporary test destination for verifying back stack and bar visibility. */
     data object SettingsDetails : AppRoute("settings/details")
+
+    /** TODO: temporary component showcase destinations. */
+    data object Components : AppRoute("components")
+    data object Buttons : AppRoute("components/buttons")
 }
 
 /** Start destination of the app. */

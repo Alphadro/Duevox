@@ -17,6 +17,8 @@ import androidx.navigation.compose.rememberNavController
 import com.appeks.duevox.core.design.components.BottomNavigationBar
 import com.appeks.duevox.features.analytics.AnalyticsScreen
 import com.appeks.duevox.features.calendar.CalendarScreen
+import com.appeks.duevox.features.components.ButtonsScreen
+import com.appeks.duevox.features.components.ComponentsScreen
 import com.appeks.duevox.features.home.HomeScreen
 import com.appeks.duevox.features.settings.SettingsDetailsScreen
 import com.appeks.duevox.features.settings.SettingsScreen
@@ -66,7 +68,21 @@ private fun AppNavHost(
         startDestination = startRoute,
         modifier = modifier,
     ) {
-        composable(AppRoute.Home.route) { HomeScreen() }
+        composable(AppRoute.Home.route) {
+            HomeScreen(
+                onOpenComponents = {
+                    navController.navigate(AppRoute.Components.route) { launchSingleTop = true }
+                },
+            )
+        }
+        composable(AppRoute.Components.route) {
+            ComponentsScreen(
+                onOpenButtons = {
+                    navController.navigate(AppRoute.Buttons.route) { launchSingleTop = true }
+                },
+            )
+        }
+        composable(AppRoute.Buttons.route) { ButtonsScreen() }
         composable(AppRoute.Analytics.route) { AnalyticsScreen() }
         composable(AppRoute.Calendar.route) { CalendarScreen() }
         composable(AppRoute.Settings.route) {

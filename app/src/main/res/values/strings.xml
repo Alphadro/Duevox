@@ -14,4 +14,23 @@
     <string name="placeholder_settings">Settings placeholder</string>
     <string name="placeholder_open_details">Open details screen</string>
     <string name="placeholder_settings_details">Settings details placeholder (bottom navigation hidden)</string>
+
+    <!-- Button labels -->
+    <string name="button_open_components">Components</string>
+    <string name="button_open_buttons">Buttons</string>
+    <string name="button_long_sample">A very long button label that does not fit on a single line</string>
+    <string name="button_save">Save</string>
+    <string name="button_pay_now">Pay Now</string>
+    <string name="button_next">Next</string>
+    <string name="button_confirm">Confirm</string>
+    <string name="button_apply">Apply</string>
+    <string name="button_add_transaction">Add Transaction</string>
+    <string name="button_great">Great!</string>
+    <string name="button_view_all_notifications">View All Notifications</string>
+    <string name="button_share_transactions">Share Transactions</string>
+    <string name="button_keep_subscription">Keep Subscription</string>
+    <string name="button_use_keyboard">Use Keyboard</string>
+    <string name="button_cancel">Cancel</string>
+    <string name="button_edit">Edit</string>
+    <string name="button_cancel_subscription">Cancel Subscription</string>
 </resources>

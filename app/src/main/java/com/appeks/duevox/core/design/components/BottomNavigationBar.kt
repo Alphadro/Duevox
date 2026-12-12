@@ -38,14 +38,11 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.appeks.duevox.core.design.theme.InterFontFamily
 import com.appeks.duevox.core.design.theme.appColors
+import com.appeks.duevox.core.design.theme.appTypography
 
 // ---- Approved specification ----
 private val BarHeight = 84.dp
@@ -57,15 +54,6 @@ private const val UnselectedContentAlpha = 0.5f
 
 /** Gap between the label and the selected indicator line. */
 private val LabelIndicatorSpacing = 6.dp
-
-/** Label style: Inter Medium 12sp / line height 16sp / letter spacing 0 (reference T01). */
-private val LabelTextStyle = TextStyle(
-    fontFamily = InterFontFamily,
-    fontWeight = FontWeight.Medium,
-    fontSize = 12.sp,
-    lineHeight = 16.sp,
-    letterSpacing = 0.sp,
-)
 
 // ---- Provisional values: NOT specified by the design documents ----
 // TODO(designer): confirm or replace each of these.
@@ -178,7 +166,7 @@ private fun BottomNavigationBarItem(
             Spacer(modifier = Modifier.height(IconLabelSpacing))
             Text(
                 text = stringResource(item.labelRes),
-                style = LabelTextStyle.copy(color = contentColor),
+                style = MaterialTheme.appTypography.setItemSubtitle.copy(color = contentColor),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

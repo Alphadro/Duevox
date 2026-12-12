@@ -9,8 +9,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 
 /**
- * Central DueVox theme. Provides [AppColors] through [LocalAppColors] (read with
- * `MaterialTheme.appColors`) and a minimal Material 3 color scheme.
+ * Central DueVox theme. Provides [AppColors] (read with `MaterialTheme.appColors`),
+ * [AppTypography] (read with `MaterialTheme.appTypography`) and a minimal Material 3
+ * color scheme.
  *
  * Dynamic color is intentionally not used: the approved palette must not be replaced by
  * system colors.
@@ -26,7 +27,10 @@ fun AppTheme(
     val darkTheme = themeMode.isDark(systemInDarkTheme = isSystemInDarkTheme())
     val colors = if (darkTheme) DarkAppColors else LightAppColors
 
-    CompositionLocalProvider(LocalAppColors provides colors) {
+    CompositionLocalProvider(
+        LocalAppColors provides colors,
+        LocalAppTypography provides DueVoxTypography,
+    ) {
         MaterialTheme(
             colorScheme = appColorScheme(colors),
             content = content,
@@ -39,6 +43,12 @@ val MaterialTheme.appColors: AppColors
     @Composable
     @ReadOnlyComposable
     get() = LocalAppColors.current
+
+/** Access to DueVox text styles: `MaterialTheme.appTypography.screenTitle`. */
+val MaterialTheme.appTypography: AppTypography
+    @Composable
+    @ReadOnlyComposable
+    get() = LocalAppTypography.current
 
 /**
  * Minimal mapping to Material 3, limited to slots whose approved token is unambiguous:

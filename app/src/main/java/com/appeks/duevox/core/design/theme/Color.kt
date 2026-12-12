@@ -62,6 +62,9 @@ class AppColors(
 
     // Error & destructive
     val error: Color,
+
+    /** Text and icons on filled (brand, accent, error, gradient) surfaces. */
+    val onBrand: Color,
 )
 
 /** Approved Light palette. */
@@ -86,6 +89,8 @@ val LightAppColors = AppColors(
     warningLight = Color(0xFFFECD72),
 
     error = Color(0xFFEF2F4B),
+
+    onBrand = Color(0xFFFFFFFF),
 )
 
 /**
