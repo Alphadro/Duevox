@@ -1,0 +1,92 @@
+package com.appeks.duevox.core.navigation
+
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.appeks.duevox.core.design.components.BottomNavigationBar
+import com.appeks.duevox.features.analytics.AnalyticsScreen
+import com.appeks.duevox.features.calendar.CalendarScreen
+import com.appeks.duevox.features.home.HomeScreen
+import com.appeks.duevox.features.settings.SettingsDetailsScreen
+import com.appeks.duevox.features.settings.SettingsScreen
+
+/**
+ * App-level scaffold + navigation host.
+ *
+ * The bottom bar is owned here (not by screens) and is visible only while the current
+ * destination is one of [bottomNavigationItems].
+ */
+@Composable
+fun AppNavigation(modifier: Modifier = Modifier) {
+    val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    // Before the graph is attached there is no entry yet; the start route is the right fallback.
+    val currentRoute = backStackEntry?.destination?.route ?: startRoute
+    val showBottomBar = bottomNavigationItems.any { it.route == currentRoute }
+
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        // System bars are hidden; only keep content clear of the camera cutout.
+        contentWindowInsets = WindowInsets.displayCutout,
+        bottomBar = {
+            if (showBottomBar) {
+                BottomNavigationBar(
+                    items = bottomNavigationItems,
+                    selectedRoute = currentRoute,
+                    onItemClick = { item -> navController.navigateToTab(item.route) },
+                )
+            }
+        },
+    ) { innerPadding ->
+        AppNavHost(
+            navController = navController,
+            modifier = Modifier.padding(innerPadding),
+        )
+    }
+}
+
+@Composable
+private fun AppNavHost(
+    navController: NavHostController,
+    modifier: Modifier = Modifier,
+) {
+    NavHost(
+        navController = navController,
+        startDestination = startRoute,
+        modifier = modifier,
+    ) {
+        composable(AppRoute.Home.route) { HomeScreen() }
+        composable(AppRoute.Analytics.route) { AnalyticsScreen() }
+        composable(AppRoute.Calendar.route) { CalendarScreen() }
+        composable(AppRoute.Settings.route) {
+            SettingsScreen(
+                onOpenDetails = { navController.navigate(AppRoute.SettingsDetails.route) },
+            )
+        }
+        composable(AppRoute.SettingsDetails.route) { SettingsDetailsScreen() }
+    }
+}
+
+/**
+ * Standard bottom-navigation switching: the back stack never grows beyond the start
+ * destination + the selected tab, re-selecting the current tab is a no-op, and per-tab
+ * state is saved/restored so independent tab back stacks can be built on top later.
+ */
+private fun NavHostController.navigateToTab(route: String) {
+    navigate(route) {
+        popUpTo(graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
+}

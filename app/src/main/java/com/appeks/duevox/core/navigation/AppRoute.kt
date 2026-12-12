@@ -1,0 +1,58 @@
+package com.appeks.duevox.core.navigation
+
+import com.appeks.duevox.R
+import com.appeks.duevox.core.design.components.BottomNavigationItem
+
+/**
+ * All navigation destinations of the app.
+ *
+ * Main tabs are shown in the bottom navigation; internal routes (everything else) hide it.
+ * To add a destination: add an object here, register it in `AppNavHost`, and, only if it is
+ * a main tab, add it to [bottomNavigationItems].
+ */
+sealed class AppRoute(val route: String) {
+
+    // ---- Main tabs ----
+    data object Home : AppRoute("home")
+    data object Analytics : AppRoute("analytics")
+    data object Calendar : AppRoute("calendar")
+    data object Settings : AppRoute("settings")
+
+    // ---- Internal routes (no bottom navigation) ----
+    /** TODO: temporary test destination for verifying back stack and bar visibility. */
+    data object SettingsDetails : AppRoute("settings/details")
+}
+
+/** Start destination of the app. */
+val startRoute: String = AppRoute.Home.route
+
+/**
+ * Main tabs in logical (LTR) order. The bar is shown only on these routes; in RTL the
+ * layout direction mirrors the order automatically.
+ */
+val bottomNavigationItems: List<BottomNavigationItem> = listOf(
+    BottomNavigationItem(
+        AppRoute.Home.route,
+        R.string.nav_home,
+        R.drawable.ic_nav_home,
+        R.drawable.ic_nav_home_ac,
+    ),
+    BottomNavigationItem(
+        AppRoute.Analytics.route,
+        R.string.nav_analytics,
+        R.drawable.ic_nav_analytics,
+        R.drawable.ic_nav_analytics_ac,
+    ),
+    BottomNavigationItem(
+        AppRoute.Calendar.route,
+        R.string.nav_calendar,
+        R.drawable.ic_nav_calendar,
+        R.drawable.ic_nav_calendar_ac,
+    ),
+    BottomNavigationItem(
+        AppRoute.Settings.route,
+        R.string.nav_settings,
+        R.drawable.ic_nav_settings,
+        R.drawable.ic_nav_settings_ac,
+    ),
+)

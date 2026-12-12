@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">DueVox</string>
+
+    <!-- Bottom navigation labels -->
+    <string name="nav_home">Home</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Placeholder screens (navigation foundation only; replace with real screens) -->
+    <string name="placeholder_home">Home placeholder</string>
+    <string name="placeholder_analytics">Analytics placeholder</string>
+    <string name="placeholder_calendar">Calendar placeholder</string>
+    <string name="placeholder_settings">Settings placeholder</string>
+    <string name="placeholder_open_details">Open details screen</string>
+    <string name="placeholder_settings_details">Settings details placeholder (bottom navigation hidden)</string>
 </resources>
