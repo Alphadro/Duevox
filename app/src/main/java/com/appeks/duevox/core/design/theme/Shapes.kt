@@ -9,6 +9,9 @@ object AppShapes {
     val Button = RoundedCornerShape(50.dp)
     val Chip = RoundedCornerShape(20.dp)
 
+    /** Display-only tags. */
+    val Tag = RoundedCornerShape(20.dp)
+
     /** Round clip for images inside a chip (e.g. a flag). */
     val ChipImage = CircleShape
 

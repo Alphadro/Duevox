@@ -15,7 +15,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.appeks.duevox.core.design.theme.AppTheme
 import com.appeks.duevox.core.navigation.AppNavigation
-import com.appeks.duevox.features.features.splash.SplashScreen
+import com.appeks.duevox.features.splash.SplashScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

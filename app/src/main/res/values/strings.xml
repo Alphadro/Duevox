@@ -57,4 +57,10 @@
     <string name="icon_chip_grid">Grid</string>
     <string name="icon_chip_reset">Reset</string>
     <string name="icon_chip_close">Close</string>
+
+    <string name="button_open_tags">Tags</string>
+    <string name="tag_watch_ad">Watch Ad to Unlock</string>
+    <string name="tag_offline_ready">Offline Ready</string>
+    <string name="tag_overdue">Overdue</string>
+    <string name="tag_utilities">Utilities</string>
 </resources>

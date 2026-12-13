@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,11 +23,13 @@ fun ComponentsScreen(
     onOpenActionChips: () -> Unit,
     onOpenIconChips: () -> Unit,
     onOpenCircleChips: () -> Unit,
+    onOpenTags: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
     ) {
@@ -52,6 +56,11 @@ fun ComponentsScreen(
         AppButton(
             text = stringResource(R.string.button_open_circle_chips),
             onClick = onOpenCircleChips,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_tags),
+            onClick = onOpenTags,
             modifier = Modifier.fillMaxWidth(),
         )
     }

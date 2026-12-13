@@ -1,4 +1,4 @@
-package com.appeks.duevox.features.features.splash
+package com.appeks.duevox.features.splash
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

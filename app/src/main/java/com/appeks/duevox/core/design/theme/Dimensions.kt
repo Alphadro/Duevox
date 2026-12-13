@@ -42,6 +42,14 @@ object AppDimensions {
     val CountBadgeSize = 12.dp
     val CountBadgeTopInset = 3.5.dp
     val CountBadgeHorizontalPadding = 2.dp
+
+    // ---- Tag (heights specified; the rest measured from the reference image) ----
+    val TagHeightSmall = 20.dp
+    val TagHeightMedium = 22.dp
+    val TagHeightLarge = 23.dp
+    val TagHorizontalPadding = 5.dp
+    val TagContentSpacing = 5.dp
+    val TagIconSize = 15.dp
 }
 
 /** Central opacity tokens. */
@@ -49,6 +57,10 @@ object AppOpacity {
     const val TonalFill = 0.10f
     const val AccentTonalFill = 0.05f
     const val TonalBorder = 0.30f
+
+    const val TagSuccessFill = 0.20f
+    const val TagErrorFill = 0.15f
+    const val TagBrandFill = 0.20f
 
     /** Opacities of the two chip shadow layers; about half is visible at the chip edge. */
     const val ChipShadowAmbient = 0.09f
