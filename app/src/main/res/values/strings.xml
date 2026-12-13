@@ -63,4 +63,6 @@
     <string name="tag_offline_ready">Offline Ready</string>
     <string name="tag_overdue">Overdue</string>
     <string name="tag_utilities">Utilities</string>
+
+    <string name="button_open_icon_badges">Icon Badges</string>
 </resources>

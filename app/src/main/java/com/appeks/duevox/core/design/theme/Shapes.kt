@@ -18,6 +18,9 @@ object AppShapes {
     /** Icon chips; a percentage radius, so the shadow stays round as well. */
     val IconChip = CircleShape
 
+    /** Display-only icon badges. */
+    val IconBadge = RoundedCornerShape(10.dp)
+
     /** Status dot and count badge. */
     val Badge = CircleShape
 }

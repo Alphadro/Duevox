@@ -50,6 +50,12 @@ object AppDimensions {
     val TagHorizontalPadding = 5.dp
     val TagContentSpacing = 5.dp
     val TagIconSize = 15.dp
+
+    // ---- Icon badge (display-only rounded square; sizes measured from the reference) ----
+    val IconBadgeSizeLarge = 45.dp
+    val IconBadgeSizeMedium = 40.dp
+    val IconBadgeSizeSmall = 36.dp
+    val IconBadgeSizeExtraSmall = 30.dp
 }
 
 /** Central opacity tokens. */
@@ -58,9 +64,11 @@ object AppOpacity {
     const val AccentTonalFill = 0.05f
     const val TonalBorder = 0.30f
 
-    const val TagSuccessFill = 0.20f
-    const val TagErrorFill = 0.15f
-    const val TagBrandFill = 0.20f
+    /** Background opacity shared by every [tone][com.appeks.duevox.core.design.components.AppTagTone] of a tag. */
+    const val TagFill = 0.15f
+
+    /** Fill of the blue (`freeTrial`) icon badge. */
+    const val IconBadgeAccentFill = 0.15f
 
     /** Opacities of the two chip shadow layers; about half is visible at the chip edge. */
     const val ChipShadowAmbient = 0.09f

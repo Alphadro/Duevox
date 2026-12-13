@@ -58,9 +58,9 @@ fun AppTag(
 ) {
     val colors = MaterialTheme.appColors
     val containerColor = when (tone) {
-        AppTagTone.Success -> colors.successLight.copy(alpha = AppOpacity.TagSuccessFill)
-        AppTagTone.Error -> colors.error.copy(alpha = AppOpacity.TagErrorFill)
-        AppTagTone.Brand -> colors.brandPrimary.copy(alpha = AppOpacity.TagBrandFill)
+        AppTagTone.Success -> colors.successLight.copy(alpha = AppOpacity.TagFill)
+        AppTagTone.Error -> colors.error.copy(alpha = AppOpacity.TagFill)
+        AppTagTone.Brand -> colors.brandPrimary.copy(alpha = AppOpacity.TagFill)
     }
     val contentColor = when (tone) {
         AppTagTone.Success -> colors.success

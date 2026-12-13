@@ -30,6 +30,7 @@ sealed class AppRoute(val route: String) {
     data object IconChips : AppRoute("components/icon-chips")
     data object CircleChips : AppRoute("components/circle-chips")
     data object Tags : AppRoute("components/tags")
+    data object IconBadges : AppRoute("components/icon-badges")
 }
 
 /** Start destination of the app. */

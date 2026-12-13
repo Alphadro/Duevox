@@ -22,6 +22,7 @@ import com.appeks.duevox.features.components.ButtonsScreen
 import com.appeks.duevox.features.components.ChipsScreen
 import com.appeks.duevox.features.components.CircleChipsScreen
 import com.appeks.duevox.features.components.ComponentsScreen
+import com.appeks.duevox.features.components.IconBadgesScreen
 import com.appeks.duevox.features.components.IconChipsScreen
 import com.appeks.duevox.features.components.TagsScreen
 import com.appeks.duevox.features.home.HomeScreen
@@ -100,6 +101,9 @@ private fun AppNavHost(
                 onOpenTags = {
                     navController.navigate(AppRoute.Tags.route) { launchSingleTop = true }
                 },
+                onOpenIconBadges = {
+                    navController.navigate(AppRoute.IconBadges.route) { launchSingleTop = true }
+                },
             )
         }
         composable(AppRoute.Buttons.route) { ButtonsScreen() }
@@ -108,6 +112,7 @@ private fun AppNavHost(
         composable(AppRoute.IconChips.route) { IconChipsScreen() }
         composable(AppRoute.CircleChips.route) { CircleChipsScreen() }
         composable(AppRoute.Tags.route) { TagsScreen() }
+        composable(AppRoute.IconBadges.route) { IconBadgesScreen() }
         composable(AppRoute.Analytics.route) { AnalyticsScreen() }
         composable(AppRoute.Calendar.route) { CalendarScreen() }
         composable(AppRoute.Settings.route) {
