@@ -42,6 +42,9 @@ class AppColors(
     // Background
     val background: Color,
 
+    /** White card fill (white icon chip). Dark value is provisional (aliases Light). */
+    val surface: Color,
+
     // Blue
     val billsGradientStart: Color,
     val billsGradientEnd: Color,
@@ -81,6 +84,7 @@ val LightAppColors = AppColors(
     brandViolet = Color(0xFF9554FF),
 
     background = Color(0xFFF0F0FE),
+    surface = Color(0xFFFFFFFF),
 
     billsGradientStart = Color(0xFF63B9FD),
     billsGradientEnd = Color(0xFF324EF9),

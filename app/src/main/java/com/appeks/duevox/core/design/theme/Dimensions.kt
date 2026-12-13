@@ -21,6 +21,27 @@ object AppDimensions {
     val ChipContentSpacing = 6.dp
     val ChipImageSize = 16.dp
     val ChipIconSize = 16.dp
+
+    // Chip shadow (textPrimary), two layers: a wide faint ambient one and a tight contact one.
+    val ChipShadowAmbientBlur = 16.dp
+    val ChipShadowAmbientOffsetY = 4.dp
+    val ChipShadowContactBlur = 3.dp
+    val ChipShadowContactOffsetY = 1.dp
+
+    // ---- Icon chip (height specified; the rest measured from the reference image) ----
+    val IconChipSize = 30.dp
+    val IconChipWideWidth = 36.dp
+    val IconChipIconSize = 16.dp
+    val IconChipMediumSize = 35.dp
+    val IconChipMediumIconSize = 18.dp
+
+    val StatusDotSize = 7.dp
+    val StatusDotTopInset = 4.dp
+    val StatusDotEndInset = 5.5.dp
+
+    val CountBadgeSize = 12.dp
+    val CountBadgeTopInset = 3.5.dp
+    val CountBadgeHorizontalPadding = 2.dp
 }
 
 /** Central opacity tokens. */
@@ -28,4 +49,8 @@ object AppOpacity {
     const val TonalFill = 0.10f
     const val AccentTonalFill = 0.05f
     const val TonalBorder = 0.30f
+
+    /** Opacities of the two chip shadow layers; about half is visible at the chip edge. */
+    const val ChipShadowAmbient = 0.09f
+    const val ChipShadowContact = 0.06f
 }

@@ -18,6 +18,9 @@ import com.appeks.duevox.core.design.components.AppButton
 fun ComponentsScreen(
     onOpenButtons: () -> Unit,
     onOpenChips: () -> Unit,
+    onOpenActionChips: () -> Unit,
+    onOpenIconChips: () -> Unit,
+    onOpenCircleChips: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -34,6 +37,21 @@ fun ComponentsScreen(
         AppButton(
             text = stringResource(R.string.button_open_chips),
             onClick = onOpenChips,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_action_chips),
+            onClick = onOpenActionChips,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_icon_chips),
+            onClick = onOpenIconChips,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_circle_chips),
+            onClick = onOpenCircleChips,
             modifier = Modifier.fillMaxWidth(),
         )
     }

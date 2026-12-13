@@ -26,6 +26,9 @@ sealed class AppRoute(val route: String) {
     data object Components : AppRoute("components")
     data object Buttons : AppRoute("components/buttons")
     data object Chips : AppRoute("components/chips")
+    data object ActionChips : AppRoute("components/action-chips")
+    data object IconChips : AppRoute("components/icon-chips")
+    data object CircleChips : AppRoute("components/circle-chips")
 }
 
 /** Start destination of the app. */

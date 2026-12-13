@@ -11,4 +11,10 @@ object AppShapes {
 
     /** Round clip for images inside a chip (e.g. a flag). */
     val ChipImage = CircleShape
+
+    /** Icon chips; a percentage radius, so the shadow stays round as well. */
+    val IconChip = CircleShape
+
+    /** Status dot and count badge. */
+    val Badge = CircleShape
 }

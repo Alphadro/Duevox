@@ -43,4 +43,18 @@
     <string name="chip_sheet_period_title">Select period</string>
     <string name="button_open_chips">Open chips</string>
 
+    <string name="chip_view_analytics">View Analytics</string>
+    <string name="chip_skip">Skip</string>
+
+    <string name="button_open_action_chips">Open action chips</string>
+
+    <string name="button_open_icon_chips">Icon chips</string>
+    <string name="icon_chip_profile">Profile</string>
+    <string name="icon_chip_reminders">Reminders</string>
+
+    <string name="button_open_circle_chips">Circle chips</string>
+    <string name="icon_chip_back">Back</string>
+    <string name="icon_chip_grid">Grid</string>
+    <string name="icon_chip_reset">Reset</string>
+    <string name="icon_chip_close">Close</string>
 </resources>

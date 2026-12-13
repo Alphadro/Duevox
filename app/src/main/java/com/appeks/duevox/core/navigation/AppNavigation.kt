@@ -17,9 +17,12 @@ import androidx.navigation.compose.rememberNavController
 import com.appeks.duevox.core.design.components.BottomNavigationBar
 import com.appeks.duevox.features.analytics.AnalyticsScreen
 import com.appeks.duevox.features.calendar.CalendarScreen
+import com.appeks.duevox.features.components.ActionChipsScreen
 import com.appeks.duevox.features.components.ButtonsScreen
 import com.appeks.duevox.features.components.ChipsScreen
+import com.appeks.duevox.features.components.CircleChipsScreen
 import com.appeks.duevox.features.components.ComponentsScreen
+import com.appeks.duevox.features.components.IconChipsScreen
 import com.appeks.duevox.features.home.HomeScreen
 import com.appeks.duevox.features.settings.SettingsDetailsScreen
 import com.appeks.duevox.features.settings.SettingsScreen
@@ -84,10 +87,22 @@ private fun AppNavHost(
                 onOpenChips = {
                     navController.navigate(AppRoute.Chips.route) { launchSingleTop = true }
                 },
+                onOpenActionChips = {
+                    navController.navigate(AppRoute.ActionChips.route) { launchSingleTop = true }
+                },
+                onOpenIconChips = {
+                    navController.navigate(AppRoute.IconChips.route) { launchSingleTop = true }
+                },
+                onOpenCircleChips = {
+                    navController.navigate(AppRoute.CircleChips.route) { launchSingleTop = true }
+                },
             )
         }
         composable(AppRoute.Buttons.route) { ButtonsScreen() }
         composable(AppRoute.Chips.route) { ChipsScreen() }
+        composable(AppRoute.ActionChips.route) { ActionChipsScreen() }
+        composable(AppRoute.IconChips.route) { IconChipsScreen() }
+        composable(AppRoute.CircleChips.route) { CircleChipsScreen() }
         composable(AppRoute.Analytics.route) { AnalyticsScreen() }
         composable(AppRoute.Calendar.route) { CalendarScreen() }
         composable(AppRoute.Settings.route) {
