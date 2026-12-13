@@ -10,6 +10,17 @@ object AppDimensions {
     val ButtonIconSpacing = 8.dp
     val ButtonBorderWidth = 1.dp
     val ButtonIconSize = 16.dp
+
+    // ---- Selector chip: specified by the design ----
+    val ChipHeight = 35.dp
+    val ChipBorderWidth = 1.dp
+
+    // ---- Selector chip: NOT specified, estimated from the reference image ----
+    // TODO(designer): confirm or replace each of these.
+    val ChipHorizontalPadding = 16.dp
+    val ChipContentSpacing = 6.dp
+    val ChipImageSize = 16.dp
+    val ChipIconSize = 16.dp
 }
 
 /** Central opacity tokens. */

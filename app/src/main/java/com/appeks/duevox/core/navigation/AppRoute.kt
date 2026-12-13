@@ -25,6 +25,7 @@ sealed class AppRoute(val route: String) {
     /** TODO: temporary component showcase destinations. */
     data object Components : AppRoute("components")
     data object Buttons : AppRoute("components/buttons")
+    data object Chips : AppRoute("components/chips")
 }
 
 /** Start destination of the app. */

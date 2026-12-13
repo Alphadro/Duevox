@@ -18,6 +18,7 @@ import com.appeks.duevox.core.design.components.BottomNavigationBar
 import com.appeks.duevox.features.analytics.AnalyticsScreen
 import com.appeks.duevox.features.calendar.CalendarScreen
 import com.appeks.duevox.features.components.ButtonsScreen
+import com.appeks.duevox.features.components.ChipsScreen
 import com.appeks.duevox.features.components.ComponentsScreen
 import com.appeks.duevox.features.home.HomeScreen
 import com.appeks.duevox.features.settings.SettingsDetailsScreen
@@ -80,9 +81,13 @@ private fun AppNavHost(
                 onOpenButtons = {
                     navController.navigate(AppRoute.Buttons.route) { launchSingleTop = true }
                 },
+                onOpenChips = {
+                    navController.navigate(AppRoute.Chips.route) { launchSingleTop = true }
+                },
             )
         }
         composable(AppRoute.Buttons.route) { ButtonsScreen() }
+        composable(AppRoute.Chips.route) { ChipsScreen() }
         composable(AppRoute.Analytics.route) { AnalyticsScreen() }
         composable(AppRoute.Calendar.route) { CalendarScreen() }
         composable(AppRoute.Settings.route) {

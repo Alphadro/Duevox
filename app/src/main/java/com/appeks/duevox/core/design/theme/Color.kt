@@ -65,6 +65,12 @@ class AppColors(
 
     /** Text and icons on filled (brand, accent, error, gradient) surfaces. */
     val onBrand: Color,
+
+    /**
+     * Thin outline of light surfaces such as the selector chip (white in Light).
+     * TODO(designer): NEW token, needs approval. Dark value is provisional (aliases Light).
+     */
+    val border: Color,
 )
 
 /** Approved Light palette. */
@@ -91,6 +97,8 @@ val LightAppColors = AppColors(
     error = Color(0xFFEF2F4B),
 
     onBrand = Color(0xFFFFFFFF),
+
+    border = Color(0xFFFFFFFF),
 )
 
 /**

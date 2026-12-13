@@ -33,4 +33,14 @@
     <string name="button_cancel">Cancel</string>
     <string name="button_edit">Edit</string>
     <string name="button_cancel_subscription">Cancel Subscription</string>
+
+    <string name="chip_usd">USD</string>
+    <string name="chip_eur">EUR</string>
+    <string name="chip_monthly">Monthly</string>
+    <string name="chip_weekly">Weekly</string>
+    <string name="chip_yearly">Yearly</string>
+    <string name="chip_change">Change</string>
+    <string name="chip_sheet_period_title">Select period</string>
+    <string name="button_open_chips">Open chips</string>
+
 </resources>

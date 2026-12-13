@@ -1,6 +1,7 @@
 package com.appeks.duevox.features.components
 
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -16,17 +17,23 @@ import com.appeks.duevox.core.design.components.AppButton
 @Composable
 fun ComponentsScreen(
     onOpenButtons: () -> Unit,
+    onOpenChips: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Box(
+    Column(
         modifier = modifier
             .fillMaxSize()
             .padding(20.dp),
-        contentAlignment = Alignment.Center,
+        verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
     ) {
         AppButton(
             text = stringResource(R.string.button_open_buttons),
             onClick = onOpenButtons,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_chips),
+            onClick = onOpenChips,
             modifier = Modifier.fillMaxWidth(),
         )
     }

@@ -32,40 +32,42 @@ val InterFontFamily = FontFamily(
  */
 @Immutable
 class AppTypography(
-    /** Intro screen title. */
+    /** Intro screen title. Bold 30. */
     val introTitle: TextStyle,
-    /** Huge number; title of a bottom sheet that has an image. */
+    /** Huge number; title of a bottom sheet that has an image. Black 24. */
     val sheetTitleImage: TextStyle,
-    /** Screen or category title; title of a bottom sheet without an image. */
+    /** Screen or category title; title of a bottom sheet without an image. Bold 20. */
     val screenTitle: TextStyle,
-    /** General card title. */
-    val cardTitle: TextStyle,
-    /** Spending ("Sp") item title. */
-    val spendingItemTitle: TextStyle,
-    /** Set card title. */
-    val setCardTitle: TextStyle,
-    /** General button label. */
-    val buttonLabel: TextStyle,
-    /** Set card subtitle. */
-    val setCardSubtitle: TextStyle,
-    /** Set item title (source styles 9, 10 and 11 merged). */
-    val setItemTitle: TextStyle,
-    /** Set item subtitle. */
-    val setItemSubtitle: TextStyle,
-    /** Text-button label. */
-    val textButton: TextStyle,
-    /** Item subtitle. */
-    val itemSubtitle: TextStyle,
-    /** Set category title. */
-    val setCategoryTitle: TextStyle,
-    /** Intro screen subtitle. */
+    /** Intro screen subtitle. Regular 18. */
     val introSubtitle: TextStyle,
+    /** General card title. Bold 16. */
+    val cardTitle: TextStyle,
+    /** Spending ("Sp") item title. Bold 14. */
+    val spendingItemTitle: TextStyle,
+    /** Set card title. SemiBold 14. */
+    val setCardTitle: TextStyle,
+    /** General button label and set category title (identical specs, merged). Medium 14. */
+    val buttonLabel: TextStyle,
+    /** Set card subtitle. Regular 14. */
+    val setCardSubtitle: TextStyle,
+    /**
+     * Set item title and items subtitle (Inter Bold 12). Source styles 9, 10, 11 and the old
+     * `itemSubtitle` (17sp) share size and weight, so they are merged here. The default line
+     * height is 16sp; where a different one is needed (e.g. multi-line text), pass it at the
+     * call site: `Text(..., style = setItemTitle, lineHeight = 17.sp)`.
+     */
+    val setItemTitle: TextStyle,
+    /** Set item subtitle. Medium 12. */
+    val setItemSubtitle: TextStyle,
+    /** Text-button label. Medium 10. */
+    val textButton: TextStyle,
 )
 
 val DueVoxTypography = AppTypography(
     introTitle = interStyle(FontWeight.Bold, size = 30, lineHeight = 32),
     sheetTitleImage = interStyle(FontWeight.Black, size = 24, lineHeight = 29),
     screenTitle = interStyle(FontWeight.Bold, size = 20, lineHeight = 22),
+    introSubtitle = interStyle(FontWeight.Normal, size = 18, lineHeight = 19),
     cardTitle = interStyle(FontWeight.Bold, size = 16, lineHeight = 20),
     spendingItemTitle = interStyle(FontWeight.Bold, size = 14, lineHeight = 16),
     setCardTitle = interStyle(FontWeight.SemiBold, size = 14, lineHeight = 17),
@@ -74,9 +76,6 @@ val DueVoxTypography = AppTypography(
     setItemTitle = interStyle(FontWeight.Bold, size = 12, lineHeight = 16),
     setItemSubtitle = interStyle(FontWeight.Medium, size = 12, lineHeight = 16),
     textButton = interStyle(FontWeight.Medium, size = 10, lineHeight = 12),
-    itemSubtitle = interStyle(FontWeight.Bold, size = 12, lineHeight = 17),
-    setCategoryTitle = interStyle(FontWeight.Medium, size = 14, lineHeight = 16),
-    introSubtitle = interStyle(FontWeight.Normal, size = 18, lineHeight = 19),
 )
 
 val LocalAppTypography = staticCompositionLocalOf { DueVoxTypography }
