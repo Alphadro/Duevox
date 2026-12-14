@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import com.appeks.duevox.R
 import com.appeks.duevox.core.design.theme.AppTheme
 import com.appeks.duevox.core.design.theme.ThemeMode
+import com.appeks.duevox.core.design.theme.appColors
 
 @Preview(name = "Light", widthDp = 320)
 @Composable
@@ -28,7 +29,7 @@ private fun AppIconBadgeDarkPreview() {
 
 @Composable
 private fun AppIconBadgeGallery() {
-    Surface(color = MaterialTheme.colorScheme.background) {
+    Surface(color = MaterialTheme.appColors.backgroundPrimary) {
         Row(
             modifier = Modifier.padding(20.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),

@@ -14,6 +14,7 @@ import com.appeks.duevox.R
 import com.appeks.duevox.core.design.theme.AppTheme
 import com.appeks.duevox.core.design.theme.ThemeMode
 import com.appeks.duevox.core.design.theme.appTypography
+import com.appeks.duevox.core.design.theme.appColors
 
 // Icons here are placeholders; screens pass their own drawables.
 
@@ -31,7 +32,7 @@ private fun AppActionChipDarkPreview() {
 
 @Composable
 private fun AppActionChipGallery() {
-    Surface(color = MaterialTheme.colorScheme.background) {
+    Surface(color = MaterialTheme.appColors.backgroundPrimary) {
         Column(
             modifier = Modifier.padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),

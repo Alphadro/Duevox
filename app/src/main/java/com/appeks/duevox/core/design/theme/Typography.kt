@@ -36,7 +36,7 @@ class AppTypography(
     val introTitle: TextStyle,
     /** Huge number; title of a bottom sheet that has an image. Black 24. */
     val sheetTitleImage: TextStyle,
-    /** Screen or category title; title of a bottom sheet without an image. Bold 20. */
+    /** Screen title; title of a bottom sheet without an image. Bold 20. */
     val screenTitle: TextStyle,
     /** Intro screen subtitle. Regular 18. */
     val introSubtitle: TextStyle,
@@ -51,10 +51,9 @@ class AppTypography(
     /** Set card subtitle. Regular 14. */
     val setCardSubtitle: TextStyle,
     /**
-     * Set item title and items subtitle (Inter Bold 12). Source styles 9, 10, 11 and the old
-     * `itemSubtitle` (17sp) share size and weight, so they are merged here. The default line
-     * height is 16sp; where a different one is needed (e.g. multi-line text), pass it at the
-     * call site: `Text(..., style = setItemTitle, lineHeight = 17.sp)`.
+     * Set item title. Bold 12. The default line height is 16sp; where a different one is
+     * needed (e.g. multi-line text), pass it at the call site:
+     * `Text(..., style = setItemTitle, lineHeight = 17.sp)`.
      */
     val setItemTitle: TextStyle,
     /** Set item subtitle. Medium 12. */

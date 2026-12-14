@@ -27,7 +27,7 @@ import com.appeks.duevox.core.design.theme.appTypography
  * - [leadingImage] + text + trailing icon, e.g. a country flag
  *
  * Card style (fill, border, shadow, height) comes from [AppChipContainer]. Text is
- * `buttonLabel` in `textPrimary`.
+ * `buttonLabel` in `contentPrimary`.
  *
  * @param leadingImage drawable shown as-is (NOT tinted, clipped to a circle), e.g. a flag.
  * @param trailingIcon icon tinted with the content color; pass null to hide it.
@@ -42,7 +42,7 @@ fun AppSelectorChip(
 ) {
     AppChipContainer(
         onClick = onClick,
-        contentColor = MaterialTheme.appColors.textPrimary,
+        contentColor = MaterialTheme.appColors.contentPrimary,
         modifier = modifier,
     ) {
         leadingImage?.let {

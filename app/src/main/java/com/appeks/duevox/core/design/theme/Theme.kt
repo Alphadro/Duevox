@@ -3,6 +3,7 @@ package com.appeks.duevox.core.design.theme
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -16,8 +17,8 @@ import androidx.compose.runtime.ReadOnlyComposable
  * Dynamic color is intentionally not used: the approved palette must not be replaced by
  * system colors.
  *
- * @param themeMode defaults to [ThemeMode.Light] because the Dark palette is incomplete
- * (see [DarkAppColors]).
+ * @param themeMode defaults to [ThemeMode.Light] because the Dark palette is provisional
+ * (see [DarkAppColors]). Dark can be selected explicitly (previews, showcase screens).
  */
 @Composable
 fun AppTheme(
@@ -32,13 +33,13 @@ fun AppTheme(
         LocalAppTypography provides DueVoxTypography,
     ) {
         MaterialTheme(
-            colorScheme = appColorScheme(colors),
+            colorScheme = appColorScheme(colors, darkTheme),
             content = content,
         )
     }
 }
 
-/** Access to DueVox semantic colors: `MaterialTheme.appColors.textPrimary`. */
+/** Access to DueVox semantic colors: `MaterialTheme.appColors.contentPrimary`. */
 val MaterialTheme.appColors: AppColors
     @Composable
     @ReadOnlyComposable
@@ -52,14 +53,25 @@ val MaterialTheme.appTypography: AppTypography
 
 /**
  * Minimal mapping to Material 3, limited to slots whose approved token is unambiguous:
- * `background`, `primary`, `error`. All other slots keep Material defaults.
+ * `background`, `primary`, `error`. All other slots keep Material defaults of the matching
+ * Light or Dark scheme, so standard Material components stay readable in both themes.
  *
- * TODO(designer): map remaining slots (surface, on-* colors, …) once approved roles and
- *  values exist. Based on the light scheme for both themes until the Dark palette is
- *  complete, since [DarkAppColors] currently equals [LightAppColors].
+ * Both schemes are fed by the same [AppColors] choice made in [AppTheme].
+ *
+ * TODO(designer): map remaining slots (surface, on-* colors, ...) once approved roles and
+ *  values exist.
  */
-private fun appColorScheme(colors: AppColors): ColorScheme = lightColorScheme(
-    primary = colors.brandPrimary,
-    background = colors.background,
-    error = colors.error,
-)
+private fun appColorScheme(colors: AppColors, darkTheme: Boolean): ColorScheme =
+    if (darkTheme) {
+        darkColorScheme(
+            primary = colors.brandPrimary,
+            background = colors.backgroundPrimary,
+            error = colors.error,
+        )
+    } else {
+        lightColorScheme(
+            primary = colors.brandPrimary,
+            background = colors.backgroundPrimary,
+            error = colors.error,
+        )
+    }

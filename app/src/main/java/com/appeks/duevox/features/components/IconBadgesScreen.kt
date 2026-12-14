@@ -8,11 +8,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.appeks.duevox.R
 import com.appeks.duevox.core.design.components.AppIconBadge
 import com.appeks.duevox.core.design.components.AppIconBadgeSize
 import com.appeks.duevox.core.design.components.AppIconBadgeTone
+import com.appeks.duevox.core.design.theme.AppSpacing
 
 /** TODO: temporary showcase of the icon badge (the five samples of the design reference). */
 @Composable
@@ -21,8 +21,8 @@ fun IconBadgesScreen(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(AppSpacing.Lg),
+        verticalArrangement = Arrangement.spacedBy(AppSpacing.Sm),
     ) {
         AppIconBadge(icon = R.drawable.ic_badge_globe)
         AppIconBadge(

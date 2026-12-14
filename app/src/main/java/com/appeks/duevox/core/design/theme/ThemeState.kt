@@ -6,8 +6,8 @@ package com.appeks.duevox.core.design.theme
  * Only the in-memory model exists for now; persistence is intentionally out of scope
  * for the Day 1 foundation.
  *
- * TODO(designer): the Dark palette is incomplete (see [DarkAppColors]), so
- *  [AppTheme] defaults to [Light]. [Dark] and [System] are wired structurally only.
+ * The Dark palette is provisional (see [DarkAppColors]), so [AppTheme] defaults to [Light].
+ * [Dark] and [System] are fully wired and can be selected explicitly.
  */
 enum class ThemeMode {
     System,

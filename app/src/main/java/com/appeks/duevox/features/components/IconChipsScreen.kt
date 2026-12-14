@@ -10,13 +10,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.appeks.duevox.R
 import com.appeks.duevox.core.design.components.AppCountBadge
 import com.appeks.duevox.core.design.components.AppIconChip
 import com.appeks.duevox.core.design.components.AppStatusDot
 import com.appeks.duevox.core.design.theme.AppDimensions
 import com.appeks.duevox.core.design.theme.appColors
+import com.appeks.duevox.core.design.theme.AppSpacing
 
 /** TODO: temporary showcase of the icon chip (the two samples of the design reference). */
 @Composable
@@ -25,8 +25,8 @@ fun IconChipsScreen(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(AppSpacing.Lg),
+        verticalArrangement = Arrangement.spacedBy(AppSpacing.Sm),
     ) {
         AppIconChip(
             icon = R.drawable.ic_chip_profile,

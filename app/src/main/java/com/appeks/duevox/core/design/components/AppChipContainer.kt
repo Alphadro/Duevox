@@ -29,9 +29,9 @@ import com.appeks.duevox.core.design.theme.appColors
 import com.appeks.duevox.core.design.theme.dropShadow
 
 /**
- * Shared card style of every chip ([AppSelectorChip], [AppActionChip], [AppIconChip]): `background`
+ * Shared card style of every chip ([AppSelectorChip], [AppActionChip], [AppIconChip]): `backgroundPrimary`
  * fill, inside `border` stroke, [AppShapes.Chip] corners, minimum height
- * [AppDimensions.ChipHeight] and a soft two-layer shadow (`textPrimary`).
+ * [AppDimensions.ChipHeight] and a soft two-layer shadow (`contentPrimary`).
  * Width follows the content, but is never below [minWidth].
  * [overlay] is drawn above the card, in the bounds of the visible card, and is not clipped by it.
  *
@@ -51,7 +51,7 @@ internal fun AppChipContainer(
     minHeight: Dp = AppDimensions.ChipHeight,
     horizontalPadding: Dp = AppDimensions.ChipHorizontalPadding,
     shape: Shape = AppShapes.Chip,
-    containerColor: Color = MaterialTheme.appColors.background,
+    containerColor: Color = MaterialTheme.appColors.backgroundPrimary,
     showBorder: Boolean = true,
     // Turn off for translucent fills: the shadow would show through them.
     showShadow: Boolean = true,
@@ -76,13 +76,13 @@ internal fun AppChipContainer(
                                 Modifier
                                     .dropShadow(
                                         shape = shape,
-                                        color = colors.textPrimary.copy(alpha = AppOpacity.ChipShadowAmbient),
+                                        color = colors.contentPrimary.copy(alpha = AppOpacity.ChipShadowAmbient),
                                         blur = AppDimensions.ChipShadowAmbientBlur,
                                         offsetY = AppDimensions.ChipShadowAmbientOffsetY,
                                     )
                                     .dropShadow(
                                         shape = shape,
-                                        color = colors.textPrimary.copy(alpha = AppOpacity.ChipShadowContact),
+                                        color = colors.contentPrimary.copy(alpha = AppOpacity.ChipShadowContact),
                                         blur = AppDimensions.ChipShadowContactBlur,
                                         offsetY = AppDimensions.ChipShadowContactOffsetY,
                                     )

@@ -21,11 +21,12 @@ import androidx.compose.ui.unit.dp
 import com.appeks.duevox.R
 import com.appeks.duevox.core.design.theme.appColors
 import kotlinx.coroutines.delay
+import com.appeks.duevox.core.design.theme.AppSpacing
 
 private const val SplashDurationMillis = 1500L
 private const val AppLogoWidthFraction = 0.3f
 private val CompanyLogoWidth = 50.dp
-private val CompanyLogoBottomPadding = 32.dp
+private val CompanyLogoBottomPadding = AppSpacing.Xxl
 
 @Composable
 fun SplashScreen(
@@ -41,7 +42,7 @@ fun SplashScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.appColors.background),
+            .background(MaterialTheme.appColors.backgroundPrimary),
     ) {
         Image(
             painter = painterResource(R.drawable.img_logo_app),

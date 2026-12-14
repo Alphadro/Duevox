@@ -8,9 +8,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.appeks.duevox.R
 import com.appeks.duevox.core.design.components.AppButton
+import com.appeks.duevox.core.design.theme.AppSpacing
 
 /** TODO: temporary entry point to the component showcase. */
 @Composable
@@ -21,7 +21,7 @@ fun HomeScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .padding(20.dp),
+            .padding(AppSpacing.Lg),
         contentAlignment = Alignment.Center,
     ) {
         AppButton(

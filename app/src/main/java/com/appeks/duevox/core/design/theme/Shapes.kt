@@ -23,4 +23,10 @@ object AppShapes {
 
     /** Status dot and count badge. */
     val Badge = CircleShape
+
+    /** Bottom navigation bar: rounded top corners only. */
+    val BottomBar = RoundedCornerShape(
+        topStart = AppDimensions.BottomBarCornerRadius,
+        topEnd = AppDimensions.BottomBarCornerRadius,
+    )
 }

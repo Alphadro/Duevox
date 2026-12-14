@@ -11,12 +11,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.appeks.duevox.R
 import com.appeks.duevox.core.design.components.AppIconChip
 import com.appeks.duevox.core.design.components.AppIconChipSize
 import com.appeks.duevox.core.design.components.AppIconChipStyle
 import com.appeks.duevox.core.design.theme.appColors
+import com.appeks.duevox.core.design.theme.AppSpacing
 
 /** TODO: temporary showcase of the round icon chips (the five samples of the design reference). */
 @Composable
@@ -27,8 +27,8 @@ fun CircleChipsScreen(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(AppSpacing.Lg),
+        verticalArrangement = Arrangement.spacedBy(AppSpacing.Sm),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         AppIconChip(

@@ -23,7 +23,7 @@ enum class AppIconChipSize(val diameter: Dp, val iconSize: Dp) {
 }
 
 enum class AppIconChipStyle {
-    /** `background` fill, `border` stroke and shadow, like the other chips. */
+    /** `backgroundPrimary` fill, `border` stroke and shadow, like the other chips. */
     Outlined,
 
     /** White `surface` fill and shadow, no border. */
@@ -52,7 +52,7 @@ fun AppIconChip(
     modifier: Modifier = Modifier,
     size: AppIconChipSize = AppIconChipSize.Small,
     style: AppIconChipStyle = AppIconChipStyle.Outlined,
-    contentColor: Color = MaterialTheme.appColors.textPrimary,
+    contentColor: Color = MaterialTheme.appColors.contentPrimary,
     width: Dp = size.diameter,
     badge: @Composable BoxScope.() -> Unit = {},
 ) {
@@ -67,7 +67,7 @@ fun AppIconChip(
         horizontalPadding = 0.dp,
         shape = AppShapes.IconChip,
         containerColor = when (style) {
-            AppIconChipStyle.Outlined -> colors.background
+            AppIconChipStyle.Outlined -> colors.backgroundPrimary
             AppIconChipStyle.Surface -> colors.surface
             AppIconChipStyle.Tonal -> colors.brandPrimary.copy(alpha = AppOpacity.TonalFill)
         },

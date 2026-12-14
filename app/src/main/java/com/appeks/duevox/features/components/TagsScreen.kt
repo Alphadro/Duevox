@@ -9,11 +9,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.appeks.duevox.R
 import com.appeks.duevox.core.design.components.AppTag
 import com.appeks.duevox.core.design.components.AppTagSize
 import com.appeks.duevox.core.design.components.AppTagTone
+import com.appeks.duevox.core.design.theme.AppSpacing
 
 /** TODO: temporary showcase of the tag (the four samples of the design reference). */
 @Composable
@@ -22,8 +22,8 @@ fun TagsScreen(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(AppSpacing.Lg),
+        verticalArrangement = Arrangement.spacedBy(AppSpacing.Sm),
     ) {
         AppTag(
             text = stringResource(R.string.tag_watch_ad),

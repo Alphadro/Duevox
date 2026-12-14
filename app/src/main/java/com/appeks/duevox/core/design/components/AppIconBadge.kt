@@ -18,13 +18,13 @@ import com.appeks.duevox.core.design.theme.appColors
 
 /** Color role of an [AppIconBadge]. */
 enum class AppIconBadgeTone {
-    /** `background` fill, `brandPrimary` icon. */
+    /** `backgroundPrimary` fill, `brandPrimary` icon. */
     Background,
 
     /** `brandPrimary` at low opacity, `brandPrimary` icon. */
     Brand,
 
-    /** `freeTrial` at low opacity, `freeTrial` icon. */
+    /** `info` at low opacity, `info` icon. */
     Blue,
 }
 
@@ -56,14 +56,14 @@ fun AppIconBadge(
 ) {
     val colors = MaterialTheme.appColors
     val containerColor = when (tone) {
-        AppIconBadgeTone.Background -> colors.background
+        AppIconBadgeTone.Background -> colors.backgroundPrimary
         AppIconBadgeTone.Brand -> colors.brandPrimary.copy(alpha = AppOpacity.TonalFill)
-        AppIconBadgeTone.Blue -> colors.freeTrial.copy(alpha = AppOpacity.IconBadgeAccentFill)
+        AppIconBadgeTone.Blue -> colors.info.copy(alpha = AppOpacity.IconBadgeAccentFill)
     }
     val contentColor = when (tone) {
         AppIconBadgeTone.Background,
         AppIconBadgeTone.Brand -> colors.brandPrimary
-        AppIconBadgeTone.Blue -> colors.freeTrial
+        AppIconBadgeTone.Blue -> colors.info
     }
 
     Box(

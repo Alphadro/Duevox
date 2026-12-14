@@ -26,7 +26,7 @@ import com.appeks.duevox.core.design.theme.appTypography
 import com.appeks.duevox.core.design.theme.primaryButtonGradient
 
 enum class AppButtonVariant {
-    /** brandPrimary to brandViolet gradient, large height. */
+    /** brandPrimary to brandAccent gradient, large height. */
     Gradient,
 
     /** Solid brandPrimary. */
@@ -35,10 +35,10 @@ enum class AppButtonVariant {
     /** brandPrimary at low opacity with a border. */
     PrimaryTonal,
 
-    /** Solid billsGradientEnd. */
+    /** Solid accent. */
     Accent,
 
-    /** billsGradientEnd at low opacity with a border. */
+    /** accent at low opacity with a border. */
     AccentTonal,
 
     /** Solid error. */
@@ -69,7 +69,7 @@ fun AppButton(
         AppButtonVariant.Primary,
         AppButtonVariant.PrimaryTonal -> colors.brandPrimary
         AppButtonVariant.Accent,
-        AppButtonVariant.AccentTonal -> colors.billsGradientEnd
+        AppButtonVariant.AccentTonal -> colors.accent
         AppButtonVariant.Destructive -> colors.error
     }
     val containerColor = when {
@@ -81,6 +81,7 @@ fun AppButton(
     }
     val hasBorder = isTonal || variant == AppButtonVariant.Accent
     val height = if (isGradient) AppDimensions.ButtonHeightLarge else AppDimensions.ButtonHeight
+    // The large gradient button has its own label style (confirmed by the design).
     val textStyle = if (isGradient) {
         MaterialTheme.appTypography.spendingItemTitle
     } else {

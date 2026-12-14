@@ -29,7 +29,7 @@ fun SettingsScreen(
     ) {
         Text(
             text = stringResource(R.string.placeholder_settings),
-            color = MaterialTheme.appColors.textPrimary,
+            color = MaterialTheme.appColors.contentPrimary,
         )
         Button(onClick = onOpenDetails) {
             Text(text = stringResource(R.string.placeholder_open_details))

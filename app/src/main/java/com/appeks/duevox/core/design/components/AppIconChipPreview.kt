@@ -30,7 +30,7 @@ private fun AppIconChipDarkPreview() {
 
 @Composable
 private fun AppIconChipGallery() {
-    Surface(color = MaterialTheme.colorScheme.background) {
+    Surface(color = MaterialTheme.appColors.backgroundPrimary) {
         Column(
             modifier = Modifier.padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),

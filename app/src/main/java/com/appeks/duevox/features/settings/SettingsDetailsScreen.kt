@@ -20,7 +20,7 @@ fun SettingsDetailsScreen(modifier: Modifier = Modifier) {
     ) {
         Text(
             text = stringResource(R.string.placeholder_settings_details),
-            color = MaterialTheme.appColors.textPrimary,
+            color = MaterialTheme.appColors.contentPrimary,
         )
     }
 }

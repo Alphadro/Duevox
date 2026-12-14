@@ -22,7 +22,7 @@ object AppDimensions {
     val ChipImageSize = 16.dp
     val ChipIconSize = 16.dp
 
-    // Chip shadow (textPrimary), two layers: a wide faint ambient one and a tight contact one.
+    // Chip shadow (contentPrimary), two layers: a wide faint ambient one and a tight contact one.
     val ChipShadowAmbientBlur = 16.dp
     val ChipShadowAmbientOffsetY = 4.dp
     val ChipShadowContactBlur = 3.dp
@@ -56,6 +56,20 @@ object AppDimensions {
     val IconBadgeSizeMedium = 40.dp
     val IconBadgeSizeSmall = 36.dp
     val IconBadgeSizeExtraSmall = 30.dp
+
+    // ---- Bottom navigation bar: specified by the design ----
+    val BottomBarHeight = 84.dp
+    val BottomBarCornerRadius = 20.dp
+    val BottomBarIconSize = 20.dp
+    val BottomBarIndicatorWidth = 50.dp
+    val BottomBarIndicatorHeight = 2.dp
+    val BottomBarLabelIndicatorSpacing = 6.dp
+
+    // ---- Bottom navigation bar: NOT specified (design says only "subtle soft shadow" and
+    // "very subtle line") ----
+    // TODO(designer): confirm or replace each of these.
+    val BottomBarShadowElevation = 8.dp
+    val BottomBarTopEdgeLineWidth = 1.dp
 }
 
 /** Central opacity tokens. */
@@ -64,10 +78,13 @@ object AppOpacity {
     const val AccentTonalFill = 0.05f
     const val TonalBorder = 0.30f
 
+    /** Icon and label of an unselected bottom navigation item (`contentPrimary`). */
+    const val InactiveContent = 0.5f
+
     /** Background opacity shared by every [tone][com.appeks.duevox.core.design.components.AppTagTone] of a tag. */
     const val TagFill = 0.15f
 
-    /** Fill of the blue (`freeTrial`) icon badge. */
+    /** Fill of the blue (`info`) icon badge. */
     const val IconBadgeAccentFill = 0.15f
 
     /** Opacities of the two chip shadow layers; about half is visible at the chip edge. */

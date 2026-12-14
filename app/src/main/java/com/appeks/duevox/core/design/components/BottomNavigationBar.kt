@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -40,44 +39,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
+import com.appeks.duevox.core.design.theme.AppDimensions
+import com.appeks.duevox.core.design.theme.AppOpacity
+import com.appeks.duevox.core.design.theme.AppShapes
+import com.appeks.duevox.core.design.theme.AppSpacing
 import com.appeks.duevox.core.design.theme.appColors
 import com.appeks.duevox.core.design.theme.appTypography
-
-// ---- Approved specification ----
-private val BarHeight = 84.dp
-private val BarTopCornerRadius = 20.dp
-private val IconSize = 20.dp
-private val IndicatorWidth = 50.dp
-private val IndicatorHeight = 2.dp
-private const val UnselectedContentAlpha = 0.5f
-
-/** Gap between the label and the selected indicator line. */
-private val LabelIndicatorSpacing = 6.dp
-
-// ---- Provisional values: NOT specified by the design documents ----
-// TODO(designer): confirm or replace each of these.
-/** Spec says only "subtle soft shadow"; no elevation value was provided. */
-private val BarShadowElevation = 8.dp
-
-/** Gap between icon and label; no spacing tokens exist yet. */
-private val IconLabelSpacing = 4.dp
-
-/** Spec: "very subtle white line" on the top edge. Thickness not specified. */
-private val TopEdgeLineWidth = 1.dp
-
-/**
- * Spec asks for a white top-edge line but the Color System has no white token.
- * TODO(designer): add a theme token (with a Dark value) and read it from AppColors.
- */
-private val TopEdgeLineColor = Color.White
 
 /**
  * Full-width bottom navigation bar with rounded top corners.
  *
- * - Height is [BarHeight]. System bars are hidden by the app; if the system still shows the
- *   navigation bar (e.g. split screen), or there is a cutout, its inset is added and filled
- *   with the bar background.
+ * - Height is [AppDimensions.BottomBarHeight]. System bars are hidden by the app; if the
+ *   system still shows the navigation bar (e.g. split screen), or there is a cutout, its
+ *   inset is added and filled with the bar background.
  * - All colors come from the active theme (`MaterialTheme.appColors`).
  * - Item order follows the layout direction (LTR: first item at the left, RTL: mirrored).
  *
@@ -91,17 +65,17 @@ fun BottomNavigationBar(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.appColors
-    val shape = RoundedCornerShape(topStart = BarTopCornerRadius, topEnd = BarTopCornerRadius)
+    val shape = AppShapes.BottomBar
 
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .shadow(elevation = BarShadowElevation, shape = shape, clip = false)
-            .background(color = colors.background, shape = shape)
+            .shadow(elevation = AppDimensions.BottomBarShadowElevation, shape = shape, clip = false)
+            .background(color = colors.backgroundPrimary, shape = shape)
             .topEdgeLine(
-                color = TopEdgeLineColor,
-                cornerRadius = BarTopCornerRadius,
-                strokeWidth = TopEdgeLineWidth,
+                color = colors.border,
+                cornerRadius = AppDimensions.BottomBarCornerRadius,
+                strokeWidth = AppDimensions.BottomBarTopEdgeLineWidth,
             )
             .windowInsetsPadding(
                 WindowInsets.navigationBars
@@ -112,7 +86,7 @@ fun BottomNavigationBar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(BarHeight)
+                .height(AppDimensions.BottomBarHeight)
                 .selectableGroup(),
         ) {
             items.forEach { item ->
@@ -135,11 +109,11 @@ private fun BottomNavigationBarItem(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.appColors
-    // Icon and label. Selected: opaque brandPrimary. Unselected: textPrimary at 50% alpha.
+    // Icon and label. Selected: opaque brandPrimary. Unselected: contentPrimary at 50% alpha.
     val contentColor = if (selected) {
         colors.brandPrimary
     } else {
-        colors.textPrimary.copy(alpha = UnselectedContentAlpha)
+        colors.contentPrimary.copy(alpha = AppOpacity.InactiveContent)
     }
 
     Box(
@@ -160,23 +134,23 @@ private fun BottomNavigationBarItem(
                     if (selected) item.selectedIconRes else item.iconRes,
                 ),
                 contentDescription = null, // the visible label already describes the tab
-                modifier = Modifier.size(IconSize),
+                modifier = Modifier.size(AppDimensions.BottomBarIconSize),
                 tint = contentColor,
             )
-            Spacer(modifier = Modifier.height(IconLabelSpacing))
+            Spacer(modifier = Modifier.height(AppSpacing.Xxs))
             Text(
                 text = stringResource(item.labelRes),
                 style = MaterialTheme.appTypography.setItemSubtitle.copy(color = contentColor),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            Spacer(modifier = Modifier.height(LabelIndicatorSpacing))
+            Spacer(modifier = Modifier.height(AppDimensions.BottomBarLabelIndicatorSpacing))
             // Space is always reserved so icon/label never shift when selection changes;
             // the line itself is drawn only for the selected item.
             Box(
                 modifier = Modifier
-                    .width(IndicatorWidth)
-                    .height(IndicatorHeight)
+                    .width(AppDimensions.BottomBarIndicatorWidth)
+                    .height(AppDimensions.BottomBarIndicatorHeight)
                     .then(
                         if (selected) {
                             Modifier.background(

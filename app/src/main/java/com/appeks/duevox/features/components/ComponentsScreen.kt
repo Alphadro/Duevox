@@ -11,9 +11,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.appeks.duevox.R
 import com.appeks.duevox.core.design.components.AppButton
+import com.appeks.duevox.core.design.theme.AppSpacing
 
 /** TODO: temporary index of shared components. */
 @Composable
@@ -31,8 +31,8 @@ fun ComponentsScreen(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
+            .padding(AppSpacing.Lg),
+        verticalArrangement = Arrangement.spacedBy(AppSpacing.Sm, Alignment.CenterVertically),
     ) {
         AppButton(
             text = stringResource(R.string.button_open_buttons),

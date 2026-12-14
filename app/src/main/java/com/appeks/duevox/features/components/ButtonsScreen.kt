@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import com.appeks.duevox.R
 import com.appeks.duevox.core.design.components.AppButton
 import com.appeks.duevox.core.design.components.AppButtonVariant
+import com.appeks.duevox.core.design.theme.AppSpacing
 
 /** TODO: temporary showcase of every button sample, for visual checks. */
 @Composable
@@ -23,8 +24,8 @@ fun ButtonsScreen(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(AppSpacing.Lg),
+        verticalArrangement = Arrangement.spacedBy(AppSpacing.Sm),
     ) {
         // Icons are placeholders (navigation icons) until the real button icons are wired.
         AppButton(

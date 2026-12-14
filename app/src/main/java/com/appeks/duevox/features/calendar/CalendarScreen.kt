@@ -20,7 +20,7 @@ fun CalendarScreen(modifier: Modifier = Modifier) {
     ) {
         Text(
             text = stringResource(R.string.placeholder_calendar),
-            color = MaterialTheme.appColors.textPrimary,
+            color = MaterialTheme.appColors.contentPrimary,
         )
     }
 }
