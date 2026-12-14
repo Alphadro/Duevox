@@ -18,11 +18,20 @@ object AppShapes {
     /** Icon chips; a percentage radius, so the shadow stays round as well. */
     val IconChip = CircleShape
 
-    /** Display-only icon badges. */
+    /** Display-only icon badge, rounded square. */
     val IconBadge = RoundedCornerShape(10.dp)
+
+    /** Display-only icon badge, circle. */
+    val IconBadgeCircle = CircleShape
 
     /** Status dot and count badge. */
     val Badge = CircleShape
+
+    /** Number circle. */
+    val NumberCircle = CircleShape
+
+    /** Info banner; a percentage radius, so it stays a full pill at any width. */
+    val InfoBanner = CircleShape
 
     /** Bottom navigation bar: rounded top corners only. */
     val BottomBar = RoundedCornerShape(

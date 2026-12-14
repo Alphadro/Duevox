@@ -1,6 +1,7 @@
 package com.appeks.duevox.core.design.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -9,51 +10,97 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.appeks.duevox.R
+import com.appeks.duevox.core.design.theme.AppSpacing
 import com.appeks.duevox.core.design.theme.AppTheme
 import com.appeks.duevox.core.design.theme.ThemeMode
 import com.appeks.duevox.core.design.theme.appColors
 
-@Preview(name = "Light", widthDp = 320)
+@Preview(name = "Light", widthDp = 360)
 @Composable
 private fun AppIconBadgeLightPreview() {
     AppTheme(themeMode = ThemeMode.Light) { AppIconBadgeGallery() }
 }
 
-@Preview(name = "Dark", widthDp = 320)
+@Preview(name = "Dark", widthDp = 360)
 @Composable
 private fun AppIconBadgeDarkPreview() {
     AppTheme(themeMode = ThemeMode.Dark) { AppIconBadgeGallery() }
 }
 
+// Icons are placeholders; screens pass their own drawables.
 @Composable
 private fun AppIconBadgeGallery() {
     Surface(color = MaterialTheme.appColors.backgroundPrimary) {
-        Row(
-            modifier = Modifier.padding(20.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        Column(
+            modifier = Modifier.padding(AppSpacing.Lg),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.Sm),
         ) {
-            AppIconBadge(icon = R.drawable.ic_badge_globe)
-            AppIconBadge(
-                icon = R.drawable.ic_badge_font,
-                tone = AppIconBadgeTone.Brand,
-                size = AppIconBadgeSize.Medium,
-            )
-            AppIconBadge(
-                icon = R.drawable.ic_badge_car,
-                tone = AppIconBadgeTone.Blue,
-            )
-            AppIconBadge(
-                icon = R.drawable.ic_badge_share,
-                size = AppIconBadgeSize.Small,
-            )
-            AppIconBadge(
-                icon = R.drawable.ic_badge_home,
-                tone = AppIconBadgeTone.Brand,
-                size = AppIconBadgeSize.ExtraSmall,
-            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(AppSpacing.Sm),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                AppIconBadge(icon = R.drawable.ic_badge_globe)
+                AppIconBadge(
+                    icon = R.drawable.ic_badge_font,
+                    tone = AppIconBadgeTone.Brand,
+                    size = AppIconBadgeSize.Medium,
+                )
+                AppIconBadge(
+                    icon = R.drawable.ic_badge_car,
+                    tone = AppIconBadgeTone.Info,
+                )
+                AppIconBadge(
+                    icon = R.drawable.ic_badge_share,
+                    size = AppIconBadgeSize.Small,
+                )
+                AppIconBadge(
+                    icon = R.drawable.ic_badge_home,
+                    tone = AppIconBadgeTone.Brand,
+                    size = AppIconBadgeSize.ExtraSmall,
+                )
+            }
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(AppSpacing.Sm),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                AppIconBadge(
+                    icon = R.drawable.ic_badge_cart,
+                    tone = AppIconBadgeTone.Brand,
+                    size = AppIconBadgeSize.ExtraLarge,
+                    shape = AppIconBadgeShape.Circle,
+                )
+                AppIconBadge(
+                    icon = R.drawable.ic_badge_bill,
+                    tone = AppIconBadgeTone.AccentGradient,
+                    size = AppIconBadgeSize.Compact,
+                    shape = AppIconBadgeShape.Circle,
+                )
+                AppIconBadge(
+                    icon = R.drawable.ic_badge_bill_cost,
+                    tone = AppIconBadgeTone.Success,
+                    size = AppIconBadgeSize.Compact,
+                    shape = AppIconBadgeShape.Circle,
+                )
+                AppIconBadge(
+                    icon = R.drawable.ic_badge_update,
+                    tone = AppIconBadgeTone.AccentTonal,
+                    size = AppIconBadgeSize.Compact,
+                    shape = AppIconBadgeShape.Circle,
+                )
+                AppIconBadge(
+                    icon = R.drawable.ic_badge_calendar,
+                    tone = AppIconBadgeTone.Brand,
+                    size = AppIconBadgeSize.Compact,
+                    shape = AppIconBadgeShape.Circle,
+                )
+                AppIconBadge(
+                    icon = R.drawable.ic_badge_check,
+                    tone = AppIconBadgeTone.Success,
+                    size = AppIconBadgeSize.ExtraSmall,
+                    shape = AppIconBadgeShape.Circle,
+                )
+            }
         }
     }
 }

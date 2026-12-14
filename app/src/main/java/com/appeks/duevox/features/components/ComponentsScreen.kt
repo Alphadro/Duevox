@@ -25,6 +25,9 @@ fun ComponentsScreen(
     onOpenCircleChips: () -> Unit,
     onOpenTags: () -> Unit,
     onOpenIconBadges: () -> Unit,
+    onOpenNumberCircles: () -> Unit,
+    onOpenAppLogo: () -> Unit,
+    onOpenInfoBanner: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -67,6 +70,21 @@ fun ComponentsScreen(
         AppButton(
             text = stringResource(R.string.button_open_icon_badges),
             onClick = onOpenIconBadges,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_number_circles),
+            onClick = onOpenNumberCircles,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_app_logo),
+            onClick = onOpenAppLogo,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_info_banner),
+            onClick = onOpenInfoBanner,
             modifier = Modifier.fillMaxWidth(),
         )
     }

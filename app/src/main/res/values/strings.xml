@@ -65,4 +65,11 @@
     <string name="tag_utilities">Utilities</string>
 
     <string name="button_open_icon_badges">Icon Badges</string>
+
+    <string name="button_open_number_circles">Number Circles</string>
+
+    <string name="button_open_app_logo">App logo</string>
+
+    <string name="button_open_info_banner">Info banner</string>
+    <string name="banner_update_available">New Update is available. Tap to learn more</string>
 </resources>

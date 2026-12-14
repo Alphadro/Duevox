@@ -52,10 +52,29 @@ object AppDimensions {
     val TagIconSize = 15.dp
 
     // ---- Icon badge (display-only rounded square; sizes measured from the reference) ----
+    val IconBadgeSizeExtraLarge = 50.dp
     val IconBadgeSizeLarge = 45.dp
     val IconBadgeSizeMedium = 40.dp
     val IconBadgeSizeSmall = 36.dp
+    val IconBadgeSizeCompact = 35.dp
     val IconBadgeSizeExtraSmall = 30.dp
+
+    // ---- Number circle: specified by the design ----
+    val NumberCircleSize = 30.dp
+
+    // ---- App logo (icon + app name): specified by the design ----
+    val AppLogoHeight = 35.dp
+
+    // ---- Info banner: specified by the design ----
+    val InfoBannerHeight = 35.dp
+    val InfoBannerDividerHeight = 23.dp
+
+    // ---- Info banner: NOT specified, estimated from the reference image ----
+    // TODO(designer): confirm or replace each of these.
+    val InfoBannerBorderWidth = 1.dp
+    val InfoBannerDividerWidth = 1.dp
+    val InfoBannerIconSize = 16.dp
+    val InfoBannerChevronSize = 8.dp
 
     // ---- Bottom navigation bar: specified by the design ----
     val BottomBarHeight = 84.dp
@@ -74,20 +93,33 @@ object AppDimensions {
 
 /** Central opacity tokens. */
 object AppOpacity {
-    const val TonalFill = 0.10f
+    /**
+     * Background opacity of every tonal fill (chips, tags, icon badges, tonal buttons): the
+     * base color at 15%.
+     */
+    const val TonalFill = 0.15f
+
+    /**
+     * Fill of the accent tonal button.
+     * TODO(designer): still 5%; confirm whether it should use [TonalFill] too.
+     */
     const val AccentTonalFill = 0.05f
     const val TonalBorder = 0.30f
 
     /** Icon and label of an unselected bottom navigation item (`contentPrimary`). */
     const val InactiveContent = 0.5f
 
-    /** Background opacity shared by every [tone][com.appeks.duevox.core.design.components.AppTagTone] of a tag. */
-    const val TagFill = 0.15f
-
-    /** Fill of the blue (`info`) icon badge. */
-    const val IconBadgeAccentFill = 0.15f
-
     /** Opacities of the two chip shadow layers; about half is visible at the chip edge. */
     const val ChipShadowAmbient = 0.09f
     const val ChipShadowContact = 0.06f
+
+    /** Info banner fill (`brandPrimary`), horizontal fade from start to end. */
+    const val InfoBannerFillStart = 0.10f
+    const val InfoBannerFillEnd = 0.05f
+
+    /** Info banner stroke (`brandPrimary`). */
+    const val InfoBannerBorder = 0.10f
+
+    /** Divider line between the icon and the text of the info banner (`brandPrimary`). */
+    const val InfoBannerDivider = 0.20f
 }
