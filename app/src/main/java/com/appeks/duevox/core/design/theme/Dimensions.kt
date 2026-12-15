@@ -62,6 +62,11 @@ object AppDimensions {
     // ---- Number circle: specified by the design ----
     val NumberCircleSize = 30.dp
 
+    // ---- Check circle: specified by the design ----
+    val CheckCircleSize = 20.dp
+    // ---- Check circle: NOT specified, estimated from the reference image ----
+// TODO(designer): confirm or replace.
+    val CheckCircleIconSize = 10.dp
     // ---- App logo (icon + app name): specified by the design ----
     val AppLogoHeight = 35.dp
 
@@ -80,6 +85,18 @@ object AppDimensions {
     // TODO(designer): confirm the spacing.
     val PageIndicatorDotSize = 15.dp
     val PageIndicatorDotSpacing = 20.dp
+
+    // ---- Date label: specified by the design ----
+    val DateLabelIconSize = 10.dp
+
+    // ---- Search field: height specified by the design, the icon measured from the reference ----
+    val SearchFieldHeight = 38.dp
+    val SearchFieldIconSize = 16.dp
+
+    // ---- Radio button: size specified by the design, the rest measured from the reference ----
+    val RadioButtonSize = 25.dp
+    val RadioButtonBorderWidth = 2.dp
+    val RadioButtonInnerSize = 17.dp
 
     // ---- Bottom navigation bar: specified by the design ----
     val BottomBarHeight = 84.dp
@@ -114,6 +131,12 @@ object AppOpacity {
     /** Icon and label of an unselected bottom navigation item (`contentPrimary`). */
     const val InactiveContent = 0.5f
 
+    /**
+     * Icon and text of the date label (`contentPrimary`). Same value as [InactiveContent], kept
+     * separate because the two roles may be tuned independently.
+     */
+    const val DateLabelContent = 0.5f
+
     /** Opacities of the two chip shadow layers; about half is visible at the chip edge. */
     const val ChipShadowAmbient = 0.09f
     const val ChipShadowContact = 0.06f
@@ -127,4 +150,13 @@ object AppOpacity {
 
     /** Divider line between the icon and the text of the info banner (`brandPrimary`). */
     const val InfoBannerDivider = 0.20f
+
+    /** Ring of an unselected radio button (`contentPrimary`). */
+    const val RadioButtonInactiveBorder = 0.20f
+
+    /** Fill of the search field (`contentPrimary`). */
+    const val SearchFieldFill = 0.05f
+
+    /** Hint text of the search field (`contentPrimary`). */
+    const val SearchFieldHint = 0.5f
 }

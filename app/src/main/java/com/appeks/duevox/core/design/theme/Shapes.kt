@@ -30,11 +30,20 @@ object AppShapes {
     /** Number circle. */
     val NumberCircle = CircleShape
 
+    /** Check circle. */
+    val CheckCircle = CircleShape
+
     /** Info banner; a percentage radius, so it stays a full pill at any width. */
     val InfoBanner = CircleShape
 
     /** Dots of the page indicator. */
     val PageIndicatorDot = CircleShape
+
+    /** Search field; the radius is larger than half its height, so it is a full pill. */
+    val SearchField = RoundedCornerShape(20.dp)
+
+    /** Radio button: the ring and the inner dot. */
+    val RadioButton = CircleShape
 
     /** Bottom navigation bar: rounded top corners only. */
     val BottomBar = RoundedCornerShape(

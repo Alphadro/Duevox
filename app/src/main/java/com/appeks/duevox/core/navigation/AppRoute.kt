@@ -34,6 +34,10 @@ sealed class AppRoute(val route: String) {
     data object NumberCircles : AppRoute("components/number-circles")
     data object AppLogo : AppRoute("components/app-logo")
     data object InfoBanner : AppRoute("components/info-banner")
+    data object DateLabel : AppRoute("components/date-label")
+    data object RadioButton : AppRoute("components/radio-button")
+    data object CheckCircle : AppRoute("components/check-circle")
+    data object SearchField : AppRoute("components/search-field")
 }
 
 /** Start destination of the app. */

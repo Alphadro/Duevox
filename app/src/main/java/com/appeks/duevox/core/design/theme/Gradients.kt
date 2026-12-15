@@ -33,6 +33,13 @@ val AppColors.accentGradient: Brush
         )
     }
 
+/**
+ * Inner dot of the selected radio button: vertical linear gradient from brandAccent at the top
+ * to brandPrimary at the bottom.
+ */
+val AppColors.radioButtonGradient: Brush
+    get() = Brush.verticalGradient(listOf(brandAccent, brandPrimary))
+
 /** Horizontal share of the width where the accent gradient starts (and, mirrored, ends). */
 private const val AccentGradientSlant = 0.3f
 

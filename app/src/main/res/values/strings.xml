@@ -84,4 +84,16 @@
     <string name="intro_restore_backup">Restore from Google Drive Backup</string>
     <!--  Accessibility description of the page indicator: current page, then page count.  -->
     <string name="page_indicator_description">Page %1$d of %2$d</string>
+    <!--  Label of the button that opens the date label showcase.  -->
+    <string name="button_open_date_label">Date label</string>
+    <!--  Label of the button that opens the radio button showcase.  -->
+    <string name="button_open_radio_button">Radio button</string>
+    <!--  Label of the button that opens the check circle showcase.  -->
+    <string name="button_open_check_circle">Check circle</string>
+    <!--  Label of the button that opens the search field showcase.  -->
+    <string name="button_open_search_field">Search field</string>
+    <!--  Hint of the currency search field.  -->
+    <string name="search_hint_currency">Search currency</string>
+    <!--  Sample text used only by the search field preview.  -->
+    <string name="search_sample_query">Euro</string>
 </resources>

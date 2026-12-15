@@ -28,6 +28,10 @@ fun ComponentsScreen(
     onOpenNumberCircles: () -> Unit,
     onOpenAppLogo: () -> Unit,
     onOpenInfoBanner: () -> Unit,
+    onOpenDateLabel: () -> Unit,
+    onOpenRadioButton: () -> Unit,
+    onOpenCheckCircle: () -> Unit,
+    onOpenSearchField: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -85,6 +89,26 @@ fun ComponentsScreen(
         AppButton(
             text = stringResource(R.string.button_open_info_banner),
             onClick = onOpenInfoBanner,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_date_label),
+            onClick = onOpenDateLabel,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_radio_button),
+            onClick = onOpenRadioButton,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_check_circle),
+            onClick = onOpenCheckCircle,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_search_field),
+            onClick = onOpenSearchField,
             modifier = Modifier.fillMaxWidth(),
         )
     }

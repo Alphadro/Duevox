@@ -20,13 +20,17 @@ import com.appeks.duevox.features.calendar.CalendarScreen
 import com.appeks.duevox.features.components.ActionChipsScreen
 import com.appeks.duevox.features.components.AppLogoScreen
 import com.appeks.duevox.features.components.ButtonsScreen
+import com.appeks.duevox.features.components.CheckCircleScreen
 import com.appeks.duevox.features.components.ChipsScreen
 import com.appeks.duevox.features.components.CircleChipsScreen
 import com.appeks.duevox.features.components.ComponentsScreen
+import com.appeks.duevox.features.components.DateLabelScreen
 import com.appeks.duevox.features.components.IconBadgesScreen
 import com.appeks.duevox.features.components.IconChipsScreen
 import com.appeks.duevox.features.components.InfoBannerScreen
 import com.appeks.duevox.features.components.NumberCirclesScreen
+import com.appeks.duevox.features.components.RadioButtonScreen
+import com.appeks.duevox.features.components.SearchFieldScreen
 import com.appeks.duevox.features.components.TagsScreen
 import com.appeks.duevox.features.home.HomeScreen
 import com.appeks.duevox.features.settings.SettingsDetailsScreen
@@ -116,6 +120,18 @@ private fun AppNavHost(
                 onOpenInfoBanner = {
                     navController.navigate(AppRoute.InfoBanner.route) { launchSingleTop = true }
                 },
+                onOpenDateLabel = {
+                    navController.navigate(AppRoute.DateLabel.route) { launchSingleTop = true }
+                },
+                onOpenRadioButton = {
+                    navController.navigate(AppRoute.RadioButton.route) { launchSingleTop = true }
+                },
+                onOpenCheckCircle = {
+                    navController.navigate(AppRoute.CheckCircle.route) { launchSingleTop = true }
+                },
+                onOpenSearchField = {
+                    navController.navigate(AppRoute.SearchField.route) { launchSingleTop = true }
+                },
             )
         }
         composable(AppRoute.Buttons.route) { ButtonsScreen() }
@@ -128,6 +144,10 @@ private fun AppNavHost(
         composable(AppRoute.NumberCircles.route) { NumberCirclesScreen() }
         composable(AppRoute.AppLogo.route) { AppLogoScreen() }
         composable(AppRoute.InfoBanner.route) { InfoBannerScreen() }
+        composable(AppRoute.DateLabel.route) { DateLabelScreen() }
+        composable(AppRoute.RadioButton.route) { RadioButtonScreen() }
+        composable(AppRoute.CheckCircle.route) { CheckCircleScreen() }
+        composable(AppRoute.SearchField.route) { SearchFieldScreen() }
         composable(AppRoute.Analytics.route) { AnalyticsScreen() }
         composable(AppRoute.Calendar.route) { CalendarScreen() }
         composable(AppRoute.Settings.route) {
