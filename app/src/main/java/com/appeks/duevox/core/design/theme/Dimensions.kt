@@ -76,6 +76,11 @@ object AppDimensions {
     val InfoBannerIconSize = 16.dp
     val InfoBannerChevronSize = 8.dp
 
+    // ---- Page indicator: dot size specified by the design, spacing estimated from the reference ----
+    // TODO(designer): confirm the spacing.
+    val PageIndicatorDotSize = 15.dp
+    val PageIndicatorDotSpacing = 20.dp
+
     // ---- Bottom navigation bar: specified by the design ----
     val BottomBarHeight = 84.dp
     val BottomBarCornerRadius = 20.dp

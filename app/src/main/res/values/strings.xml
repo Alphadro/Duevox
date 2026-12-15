@@ -72,4 +72,16 @@
 
     <string name="button_open_info_banner">Info banner</string>
     <string name="banner_update_available">New Update is available. Tap to learn more</string>
+
+    <!--  Intro screens. Reused existing strings: chip_skip (Skip), button_next (Next).  -->
+    <string name="intro_page_1_title">All Your Due Dates, On Calm Place</string>
+    <string name="intro_page_1_subtitle">Track subscription, bills, installments, and expiration effortlessly - never miss a payment or pay late fees again.</string>
+    <string name="intro_page_2_title">Just Say It,\nDueVox Tracks It</string>
+    <string name="intro_page_2_subtitle">Skip tedious forms. Speak naturally to log amounts, categories, and due dates in seconds.</string>
+    <string name="intro_page_3_title">Smart Insights &amp; Glass widgets</string>
+    <string name="intro_page_3_subtitle">Spot unused subscriptions, forecast monthly spending, and keep upcoming due dates right on your home screen.</string>
+    <string name="intro_get_started">Get Started</string>
+    <string name="intro_restore_backup">Restore from Google Drive Backup</string>
+    <!--  Accessibility description of the page indicator: current page, then page count.  -->
+    <string name="page_indicator_description">Page %1$d of %2$d</string>
 </resources>

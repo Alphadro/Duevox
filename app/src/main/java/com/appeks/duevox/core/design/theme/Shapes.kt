@@ -33,6 +33,9 @@ object AppShapes {
     /** Info banner; a percentage radius, so it stays a full pill at any width. */
     val InfoBanner = CircleShape
 
+    /** Dots of the page indicator. */
+    val PageIndicatorDot = CircleShape
+
     /** Bottom navigation bar: rounded top corners only. */
     val BottomBar = RoundedCornerShape(
         topStart = AppDimensions.BottomBarCornerRadius,

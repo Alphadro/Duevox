@@ -6,6 +6,7 @@ import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -15,9 +16,11 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.appeks.duevox.core.design.theme.AppTheme
 import com.appeks.duevox.core.navigation.AppNavigation
+import com.appeks.duevox.features.intro.IntroScreen
 import com.appeks.duevox.features.splash.SplashScreen
 
 class MainActivity : ComponentActivity() {
+    @OptIn(ExperimentalFoundationApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -31,12 +34,18 @@ class MainActivity : ComponentActivity() {
         hideSystemBars()
         setContent {
             AppTheme {
-                // Outside the NavHost, so the splash never enters the back stack.
-                var showSplash by rememberSaveable { mutableStateOf(true) }
-                if (showSplash) {
-                    SplashScreen(onFinished = { showSplash = false })
-                } else {
-                    AppNavigation()
+                // Splash and intro are outside the NavHost, so they never enter the back stack.
+                // TODO: the intro is shown on every launch until its "completed" state is
+                //  persisted (out of scope for the UI milestone).
+                var stage by rememberSaveable { mutableStateOf(LaunchStage.Splash) }
+                when (stage) {
+                    LaunchStage.Splash -> SplashScreen(onFinished = { stage = LaunchStage.Intro })
+                    LaunchStage.Intro -> IntroScreen(
+                        onFinished = { stage = LaunchStage.Main },
+                        // TODO: wire the restore flow when it is part of the agreed scope.
+                        onRestoreBackup = {},
+                    )
+                    LaunchStage.Main -> AppNavigation()
                 }
             }
         }
@@ -56,4 +65,11 @@ class MainActivity : ComponentActivity() {
             hide(WindowInsetsCompat.Type.systemBars())
         }
     }
+}
+
+/** What the app shows at launch, in order. */
+private enum class LaunchStage {
+    Splash,
+    Intro,
+    Main,
 }
