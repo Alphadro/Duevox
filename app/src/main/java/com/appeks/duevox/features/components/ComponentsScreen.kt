@@ -36,6 +36,8 @@ fun ComponentsScreen(
     onOpenSegmentedSwitch: () -> Unit,
     onOpenTabs: () -> Unit,
     onOpenHeaders: () -> Unit,
+    onOpenSelectableList: () -> Unit,
+    onOpenOptionSelector: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -133,6 +135,16 @@ fun ComponentsScreen(
         AppButton(
             text = stringResource(R.string.button_open_headers),
             onClick = onOpenHeaders,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_selectable_list),
+            onClick = onOpenSelectableList,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_option_selector),
+            onClick = onOpenOptionSelector,
             modifier = Modifier.fillMaxWidth(),
         )
     }

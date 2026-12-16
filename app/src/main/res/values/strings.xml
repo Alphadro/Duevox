@@ -116,5 +116,47 @@
     <string name="header_sample_notifications">Notifications Details</string>
     <string name="header_sample_settings">Settings</string>
     <string name="button_open_headers">Open headers</string>
+    <!--  Sample data of the AppSelectableListItem preview  -->
 
+
+    <!-- Languages -->
+    <string name="list_sample_english">English</string>
+    <string name="list_sample_english_name">English (US)</string>
+    <string name="list_sample_spanish">Español</string>
+    <string name="list_sample_spanish_name">Spanish</string>
+    <string name="list_sample_french">Français</string>
+    <string name="list_sample_french_name">French</string>
+    <string name="list_sample_german">Deutsch</string>
+    <string name="list_sample_german_name">German</string>
+
+    <!-- Currencies -->
+    <string name="list_sample_eur">EUR</string>
+    <string name="list_sample_eur_name">Euro</string>
+    <string name="list_sample_usd">USD</string>
+    <string name="list_sample_usd_name">US Dollar</string>
+    <string name="list_sample_gbp">GBP</string>
+    <string name="list_sample_gbp_name">British Pound</string>
+    <string name="list_sample_chf">CHF</string>
+    <string name="list_sample_chf_name">Swiss Franc</string>
+    <string name="list_sample_cad">CAD</string>
+    <string name="list_sample_cad_name">Canadian Dollar</string>
+    <string name="list_sample_aud">AUD</string>
+    <string name="list_sample_aud_name">Australian Dollar</string>
+    <string name="list_sample_mxn">MXN</string>
+    <string name="list_sample_mxn_name">Mexican Peso</string>
+    <string name="list_sample_cop">COP</string>
+    <string name="list_sample_cop_name">Colombian Peso</string>
+    <string name="list_sample_ars">ARS</string>
+    <string name="list_sample_ars_name">Argentine Peso</string>
+    <string name="list_sample_clp">CLP</string>
+    <string name="list_sample_clp_name">Chilean Peso</string>
+    <string name="button_open_selectable_list">Selectable list</string>
+    <string name="button_open_option_selector">Option selector</string>
+    <string name="option_1_hour">1 Hour</string>
+    <string name="option_6_hours">6 Hours</string>
+    <string name="option_12_hours">12 Hours</string>
+    <string name="option_1_day">1 Day</string>
+    <string name="option_compact">Compact</string>
+    <string name="option_medium">Medium</string>
+    <string name="option_large">Large</string>
 </resources>

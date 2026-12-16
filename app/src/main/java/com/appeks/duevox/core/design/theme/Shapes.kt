@@ -9,6 +9,12 @@ object AppShapes {
     val Button = RoundedCornerShape(50.dp)
     val Chip = RoundedCornerShape(20.dp)
 
+    /** Selectable list item (selected background and ripple). */
+    val ListItem = RoundedCornerShape(10.dp)
+
+    /** Items of the option selector: full pill. */
+    val OptionSelectorItem = CircleShape
+
     /** Display-only tags. */
     val Tag = RoundedCornerShape(20.dp)
 

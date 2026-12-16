@@ -33,6 +33,8 @@ import com.appeks.duevox.features.components.NumberCirclesScreen
 import com.appeks.duevox.features.components.RadioButtonScreen
 import com.appeks.duevox.features.components.SearchFieldScreen
 import com.appeks.duevox.features.components.SegmentedSwitchScreen
+import com.appeks.duevox.features.components.SelectableListScreen
+import com.appeks.duevox.features.components.OptionSelectorScreen
 import com.appeks.duevox.features.components.TabsScreen
 import com.appeks.duevox.features.components.TagsScreen
 import com.appeks.duevox.features.components.ToggleScreen
@@ -148,6 +150,12 @@ private fun AppNavHost(
                 onOpenHeaders = {
                     navController.navigate(AppRoute.Headers.route) { launchSingleTop = true }
                 },
+                onOpenSelectableList = {
+                    navController.navigate(AppRoute.SelectableList.route) { launchSingleTop = true }
+                },
+                onOpenOptionSelector = {
+                    navController.navigate(AppRoute.OptionSelector.route) { launchSingleTop = true }
+                },
             )
         }
         composable(AppRoute.Buttons.route) { ButtonsScreen() }
@@ -168,6 +176,8 @@ private fun AppNavHost(
         composable(AppRoute.SegmentedSwitch.route) { SegmentedSwitchScreen() }
         composable(AppRoute.Tabs.route) { TabsScreen() }
         composable(AppRoute.Headers.route) { HeadersScreen() }
+        composable(AppRoute.SelectableList.route) { SelectableListScreen() }
+        composable(AppRoute.OptionSelector.route) { OptionSelectorScreen() }
         composable(AppRoute.Analytics.route) { AnalyticsScreen() }
         composable(AppRoute.Calendar.route) { CalendarScreen() }
         composable(AppRoute.Settings.route) {

@@ -24,7 +24,8 @@ object AppDimensions {
 
     /** Trailing chevron of the selector and action chips. */
     val ChipArrowIconSize = 10.dp
-
+    /** Glyph of the close cross in an icon chip. */
+    val IconChipCloseIconSize = 8.dp
     // ---- Soft shadow shared by chips and the segmented switch (`softShadow`, contentPrimary) ----
     // Two layers: a wide faint ambient one and a tight contact one.
     val SoftShadowAmbientBlur = 16.dp
@@ -41,8 +42,7 @@ object AppDimensions {
 
     /** Smaller glyph of an icon chip, for chevrons and the close cross (both chip sizes). */
     val IconChipCompactIconSize = 12.dp
-    /** Glyph of the close cross in an icon chip. */
-    val IconChipCloseIconSize = 8.dp
+
     val StatusDotSize = 7.dp
     val StatusDotTopInset = 4.dp
     val StatusDotEndInset = 5.5.dp
@@ -75,6 +75,13 @@ object AppDimensions {
     // ---- Check circle: NOT specified, estimated from the reference image ----
 // TODO(designer): confirm or replace.
     val CheckCircleIconSize = 10.dp
+    // ---- Selectable list item (language, currency): specified by the design ----
+    val ListItemHeight = 40.dp
+    val ListItemImageSize = 25.dp
+
+    // ---- Option selector: specified by the design ----
+    val OptionSelectorHeight = 35.dp
+
     // ---- App logo (icon + app name): specified by the design ----
     val AppLogoHeight = 35.dp
 
@@ -189,6 +196,15 @@ object AppOpacity {
     /** Opacities of the two soft shadow layers; about half is visible at the element edge. */
     const val SoftShadowAmbient = 0.09f
     const val SoftShadowContact = 0.06f
+
+    /** Background of a selected list item (`brandPrimary`). */
+    const val ListItemSelectedFill = 0.10f
+
+    /** Secondary text of a list item (`contentPrimary`). */
+    const val ListItemSecondaryContent = 0.80f
+
+    /** Unselected item of the option selector (`contentPrimary`). */
+    const val OptionSelectorUnselectedFill = 0.05f
 
     /** Track of the segmented switch (`contentPrimary`). */
     const val SegmentedSwitchTrack = 0.10f

@@ -42,6 +42,8 @@ sealed class AppRoute(val route: String) {
     data object SegmentedSwitch : AppRoute("components/segmented-switch")
     data object Tabs : AppRoute("components/tabs")
     data object Headers : AppRoute("components/headers")
+    data object SelectableList : AppRoute("components/selectable-list")
+    data object OptionSelector : AppRoute("components/option-selector")
 }
 
 /** Start destination of the app. */

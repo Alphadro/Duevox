@@ -51,6 +51,11 @@ val AppColors.segmentedSwitchGradient: Brush
         end = Offset.Infinite,
     )
 
+/** Selected item of the option selector: vertical, brandPrimary (top) to brandSecondary (bottom). */
+/** Selected item of the option selector: vertical, brandSecondary (top) to brandPrimary (bottom). */
+val AppColors.optionSelectorGradient: Brush
+    get() = Brush.verticalGradient(listOf(brandSecondary, brandPrimary))
+
 /** Selected tab: horizontal linear gradient, left to right, from brandAccent to brandPrimary. */
 val AppColors.tabSelectedGradient: Brush
     get() = Brush.horizontalGradient(listOf(brandAccent, brandPrimary))
