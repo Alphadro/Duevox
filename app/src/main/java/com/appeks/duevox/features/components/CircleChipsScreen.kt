@@ -15,6 +15,7 @@ import com.appeks.duevox.R
 import com.appeks.duevox.core.design.components.AppIconChip
 import com.appeks.duevox.core.design.components.AppIconChipSize
 import com.appeks.duevox.core.design.components.AppIconChipStyle
+import com.appeks.duevox.core.design.theme.AppDimensions
 import com.appeks.duevox.core.design.theme.appColors
 import com.appeks.duevox.core.design.theme.AppSpacing
 
@@ -35,6 +36,7 @@ fun CircleChipsScreen(modifier: Modifier = Modifier) {
             icon = R.drawable.ic_chip_chevron_back,
             contentDescription = stringResource(R.string.icon_chip_back),
             onClick = {},
+            iconSize = AppDimensions.IconChipCompactIconSize,
             size = AppIconChipSize.Medium,
             style = AppIconChipStyle.Surface,
         )
@@ -55,11 +57,13 @@ fun CircleChipsScreen(modifier: Modifier = Modifier) {
             icon = R.drawable.ic_chip_chevron_back,
             contentDescription = stringResource(R.string.icon_chip_back),
             onClick = {},
+            iconSize = AppDimensions.IconChipCompactIconSize,
         )
         AppIconChip(
             icon = R.drawable.ic_chip_close,
             contentDescription = stringResource(R.string.icon_chip_close),
             onClick = {},
+            iconSize = AppDimensions.IconChipCloseIconSize,
             style = AppIconChipStyle.Tonal,
             contentColor = colors.brandPrimary,
         )

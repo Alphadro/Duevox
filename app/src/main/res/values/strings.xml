@@ -113,4 +113,8 @@
     <string name="tab_sample_shared">Shared</string>
     <string name="tab_sample_updates">Updates</string>
     <string name="tab_sample_fonts">Fonts</string>
+    <string name="header_sample_notifications">Notifications Details</string>
+    <string name="header_sample_settings">Settings</string>
+    <string name="button_open_headers">Open headers</string>
+
 </resources>

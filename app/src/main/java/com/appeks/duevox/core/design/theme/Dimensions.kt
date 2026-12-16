@@ -22,6 +22,9 @@ object AppDimensions {
     val ChipImageSize = 16.dp
     val ChipIconSize = 16.dp
 
+    /** Trailing chevron of the selector and action chips. */
+    val ChipArrowIconSize = 10.dp
+
     // ---- Soft shadow shared by chips and the segmented switch (`softShadow`, contentPrimary) ----
     // Two layers: a wide faint ambient one and a tight contact one.
     val SoftShadowAmbientBlur = 16.dp
@@ -36,6 +39,10 @@ object AppDimensions {
     val IconChipMediumSize = 35.dp
     val IconChipMediumIconSize = 18.dp
 
+    /** Smaller glyph of an icon chip, for chevrons and the close cross (both chip sizes). */
+    val IconChipCompactIconSize = 12.dp
+    /** Glyph of the close cross in an icon chip. */
+    val IconChipCloseIconSize = 8.dp
     val StatusDotSize = 7.dp
     val StatusDotTopInset = 4.dp
     val StatusDotEndInset = 5.5.dp

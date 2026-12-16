@@ -24,7 +24,8 @@ import com.appeks.duevox.core.design.theme.appTypography
  * @param textStyle approved styles: `setItemSubtitle` when the chip has icons, `setCardTitle`
  * for a text-only chip (the default).
  * @param leadingIcon icon before the text, tinted with the content color.
- * @param trailingIcon icon after the text, tinted with the content color.
+ * @param trailingIcon arrow after the text, tinted with the content color and drawn at
+ * [AppDimensions.ChipArrowIconSize].
  */
 @Composable
 fun AppActionChip(
@@ -58,7 +59,7 @@ fun AppActionChip(
             Icon(
                 painter = painterResource(it),
                 contentDescription = null,
-                modifier = Modifier.size(AppDimensions.ChipIconSize),
+                modifier = Modifier.size(AppDimensions.ChipArrowIconSize),
             )
         }
     }

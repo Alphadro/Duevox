@@ -40,6 +40,8 @@ enum class AppIconChipStyle {
  *
  * @param contentDescription what the chip does, read by screen readers.
  * @param contentColor tint of the icon.
+ * @param iconSize the default follows [size]; pass
+ * [AppDimensions.IconChipCompactIconSize] for chevrons and the close cross.
  * @param width the default makes a round chip; a larger value makes a pill.
  * @param badge any content drawn over the card; align it with `Modifier.align`.
  * See [AppStatusDot] and [AppCountBadge].
@@ -54,6 +56,7 @@ fun AppIconChip(
     style: AppIconChipStyle = AppIconChipStyle.Outlined,
     contentColor: Color = MaterialTheme.appColors.contentPrimary,
     width: Dp = size.diameter,
+    iconSize: Dp = size.iconSize,
     badge: @Composable BoxScope.() -> Unit = {},
 ) {
     val colors = MaterialTheme.appColors
@@ -79,7 +82,7 @@ fun AppIconChip(
         Icon(
             painter = painterResource(icon),
             contentDescription = contentDescription,
-            modifier = Modifier.size(size.iconSize),
+            modifier = Modifier.size(iconSize),
         )
     }
 }

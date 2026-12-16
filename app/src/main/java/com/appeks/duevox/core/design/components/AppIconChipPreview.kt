@@ -59,6 +59,7 @@ private fun AppIconChipGallery() {
                 contentDescription = stringResource(R.string.icon_chip_close),
                 onClick = {},
                 style = AppIconChipStyle.Tonal,
+                iconSize = AppDimensions.IconChipCompactIconSize,
                 contentColor = MaterialTheme.appColors.brandPrimary,
             )
         }

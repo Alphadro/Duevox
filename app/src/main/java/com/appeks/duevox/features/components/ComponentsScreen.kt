@@ -35,6 +35,7 @@ fun ComponentsScreen(
     onOpenToggle: () -> Unit,
     onOpenSegmentedSwitch: () -> Unit,
     onOpenTabs: () -> Unit,
+    onOpenHeaders: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -127,6 +128,11 @@ fun ComponentsScreen(
         AppButton(
             text = stringResource(R.string.button_open_tabs),
             onClick = onOpenTabs,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_headers),
+            onClick = onOpenHeaders,
             modifier = Modifier.fillMaxWidth(),
         )
     }

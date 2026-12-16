@@ -66,7 +66,7 @@ fun AppSelectorChip(
             Icon(
                 painter = painterResource(it),
                 contentDescription = null,
-                modifier = Modifier.size(AppDimensions.ChipIconSize),
+                modifier = Modifier.size(AppDimensions.ChipArrowIconSize),
             )
         }
     }
