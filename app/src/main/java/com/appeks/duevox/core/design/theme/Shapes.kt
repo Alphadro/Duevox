@@ -45,6 +45,15 @@ object AppShapes {
     /** Radio button: the ring and the inner dot. */
     val RadioButton = CircleShape
 
+    /** Segmented switch: the track and the selected pill. */
+    val SegmentedSwitch = RoundedCornerShape(20.dp)
+
+    /** Tabs: every piece (a group of unselected tabs, or the selected tab). */
+    val Tab = RoundedCornerShape(AppDimensions.TabCornerRadius)
+
+    /** Toggle: the track and the thumb. */
+    val Toggle = CircleShape
+
     /** Bottom navigation bar: rounded top corners only. */
     val BottomBar = RoundedCornerShape(
         topStart = AppDimensions.BottomBarCornerRadius,

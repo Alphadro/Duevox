@@ -96,4 +96,21 @@
     <string name="search_hint_currency">Search currency</string>
     <!--  Sample text used only by the search field preview.  -->
     <string name="search_sample_query">Euro</string>
+    <string name="button_open_toggle">Toggle</string>
+    <string name="button_open_segmented_switch">Segmented switch</string>
+    <string name="segmented_switch_month">Month</string>
+    <string name="segmented_switch_timeline">Timeline</string>
+    <string name="button_open_tabs">Tabs</string>
+    <string name="tabs_scroll_back">Previous tabs</string>
+    <string name="tabs_scroll_next">Next tabs</string>
+    <string name="tab_sample_all">All</string>
+    <string name="tab_sample_home">Home</string>
+    <string name="tab_sample_shopping">Shopping</string>
+    <string name="tab_sample_car">Car</string>
+    <string name="tab_sample_bills">Bills</string>
+    <string name="tab_sample_calendar">Calendar</string>
+    <string name="tab_sample_travel">Travel</string>
+    <string name="tab_sample_shared">Shared</string>
+    <string name="tab_sample_updates">Updates</string>
+    <string name="tab_sample_fonts">Fonts</string>
 </resources>

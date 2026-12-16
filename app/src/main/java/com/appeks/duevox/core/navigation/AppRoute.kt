@@ -38,6 +38,9 @@ sealed class AppRoute(val route: String) {
     data object RadioButton : AppRoute("components/radio-button")
     data object CheckCircle : AppRoute("components/check-circle")
     data object SearchField : AppRoute("components/search-field")
+    data object Toggle : AppRoute("components/toggle")
+    data object SegmentedSwitch : AppRoute("components/segmented-switch")
+    data object Tabs : AppRoute("components/tabs")
 }
 
 /** Start destination of the app. */

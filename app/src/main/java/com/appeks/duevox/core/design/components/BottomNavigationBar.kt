@@ -30,7 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -45,6 +44,7 @@ import com.appeks.duevox.core.design.theme.AppShapes
 import com.appeks.duevox.core.design.theme.AppSpacing
 import com.appeks.duevox.core.design.theme.appColors
 import com.appeks.duevox.core.design.theme.appTypography
+import com.appeks.duevox.core.design.theme.bottomBarIndicatorGradient
 
 /**
  * Full-width bottom navigation bar with rounded top corners.
@@ -153,15 +153,7 @@ private fun BottomNavigationBarItem(
                     .height(AppDimensions.BottomBarIndicatorHeight)
                     .then(
                         if (selected) {
-                            Modifier.background(
-                                brush = Brush.horizontalGradient(
-                                    colors = listOf(
-                                        colors.brandPrimary.copy(alpha = 0f),
-                                        colors.brandPrimary,
-                                        colors.brandPrimary.copy(alpha = 0f),
-                                    ),
-                                ),
-                            )
+                            Modifier.background(brush = colors.bottomBarIndicatorGradient)
                         } else {
                             Modifier
                         },

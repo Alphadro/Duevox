@@ -10,8 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.appeks.duevox.R
+import com.appeks.duevox.core.design.theme.AppSpacing
 import com.appeks.duevox.core.design.theme.AppTheme
 import com.appeks.duevox.core.design.theme.ThemeMode
 import com.appeks.duevox.core.design.theme.appColors
@@ -34,8 +34,8 @@ private fun AppButtonDarkPreview() {
 private fun AppButtonGallery() {
     Surface(color = MaterialTheme.appColors.backgroundPrimary) {
         Column(
-            modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.padding(AppSpacing.Lg),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.Sm),
         ) {
             AppButton(
                 text = stringResource(R.string.button_save),

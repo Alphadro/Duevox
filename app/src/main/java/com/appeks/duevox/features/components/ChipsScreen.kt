@@ -26,9 +26,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.appeks.duevox.R
 import com.appeks.duevox.core.design.components.AppSelectorChip
+import com.appeks.duevox.core.design.theme.AppMenuTheme
+import com.appeks.duevox.core.design.theme.AppSpacing
 import com.appeks.duevox.core.design.theme.appColors
 import com.appeks.duevox.core.design.theme.appTypography
-import com.appeks.duevox.core.design.theme.AppSpacing
 
 /**
  * TODO: temporary showcase of the selector chip, for visual checks.
@@ -85,14 +86,8 @@ private fun CurrencyDropdownSample() {
             onClick = { expanded = true },
             leadingImage = selected.flag,
         )
-        // This material3 version has no `containerColor` on DropdownMenu, so the menu surface
-        // (and its tonal-elevation tint) is mapped to the page background through the scheme.
-        MaterialTheme(
-            colorScheme = MaterialTheme.colorScheme.copy(
-                surface = colors.backgroundPrimary,
-                surfaceTint = colors.backgroundPrimary,
-            ),
-        ) {
+        // The menu surface follows the page background; the mapping lives in the theme package.
+        AppMenuTheme {
             DropdownMenu(
                 expanded = expanded,
                 onDismissRequest = { expanded = false },

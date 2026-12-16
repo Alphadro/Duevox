@@ -19,13 +19,19 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.appeks.duevox.R
+import com.appeks.duevox.core.design.theme.AppSpacing
 import com.appeks.duevox.core.design.theme.appColors
 import kotlinx.coroutines.delay
-import com.appeks.duevox.core.design.theme.AppSpacing
 
+/** How long the splash screen stays visible before `onFinished` is called. */
 private const val SplashDurationMillis = 1500L
+
+/** Width of the app logo as a share of the screen width. */
 private const val AppLogoWidthFraction = 0.3f
+
+// Width of the company logo at the bottom of the screen; used only here.
 private val CompanyLogoWidth = 50.dp
+
 private val CompanyLogoBottomPadding = AppSpacing.Xxl
 
 @Composable

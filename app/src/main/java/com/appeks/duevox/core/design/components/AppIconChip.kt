@@ -64,6 +64,7 @@ fun AppIconChip(
         modifier = modifier,
         minWidth = width,
         minHeight = size.diameter,
+        // No side padding: the icon is centered in the fixed width ([width]).
         horizontalPadding = 0.dp,
         shape = AppShapes.IconChip,
         containerColor = when (style) {

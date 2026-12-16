@@ -9,8 +9,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.appeks.duevox.R
+import com.appeks.duevox.core.design.theme.AppSpacing
 import com.appeks.duevox.core.design.theme.AppTheme
 import com.appeks.duevox.core.design.theme.ThemeMode
 import com.appeks.duevox.core.design.theme.appColors
@@ -31,8 +31,8 @@ private fun AppTagDarkPreview() {
 private fun AppTagGallery() {
     Surface(color = MaterialTheme.appColors.backgroundPrimary) {
         Column(
-            modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.padding(AppSpacing.Lg),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.Sm),
         ) {
             AppTag(
                 text = stringResource(R.string.tag_watch_ad),

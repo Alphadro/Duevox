@@ -40,6 +40,55 @@ val AppColors.accentGradient: Brush
 val AppColors.radioButtonGradient: Brush
     get() = Brush.verticalGradient(listOf(brandAccent, brandPrimary))
 
+/**
+ * Selected pill of the segmented switch: linear gradient from the top-left corner to the
+ * bottom-right corner, from brandSecondary to brandPrimary.
+ */
+val AppColors.segmentedSwitchGradient: Brush
+    get() = Brush.linearGradient(
+        colors = listOf(brandSecondary, brandPrimary),
+        start = Offset.Zero,
+        end = Offset.Infinite,
+    )
+
+/** Selected tab: horizontal linear gradient, left to right, from brandAccent to brandPrimary. */
+val AppColors.tabSelectedGradient: Brush
+    get() = Brush.horizontalGradient(listOf(brandAccent, brandPrimary))
+
+/**
+ * Selected bottom navigation indicator: `brandPrimary` at full opacity in the middle, fading to
+ * [AppOpacity.BottomBarIndicatorEdge] at both ends. Symmetric, so it needs no RTL handling.
+ * The ends keep the hue of `brandPrimary` so the fade does not pass through gray.
+ */
+val AppColors.bottomBarIndicatorGradient: Brush
+    get() = Brush.horizontalGradient(
+        listOf(
+            brandPrimary.copy(alpha = AppOpacity.BottomBarIndicatorEdge),
+            brandPrimary,
+            brandPrimary.copy(alpha = AppOpacity.BottomBarIndicatorEdge),
+        ),
+    )
+
+/**
+ * Edge hint of a scrolling tab strip: [fill] solid at the outer edge and fading out toward the
+ * tabs, so tabs scrolled under it disappear softly. It is at the start edge when [atStart] is
+ * true, otherwise at the end edge, and mirrors in RTL. The faded end keeps the hue of [fill].
+ */
+fun tabEdgeFade(fill: Color, atStart: Boolean, layoutDirection: LayoutDirection): Brush {
+    val faded = fill.copy(alpha = AppOpacity.TabEdgeFadeEnd)
+    val onLeft = atStart == (layoutDirection == LayoutDirection.Ltr)
+    return Brush.horizontalGradient(
+        colorStops = if (onLeft) {
+            arrayOf(0f to fill, TabEdgeSolidShare to fill, 1f to faded)
+        } else {
+            arrayOf(0f to faded, 1f - TabEdgeSolidShare to fill, 1f to fill)
+        },
+    )
+}
+
+/** Share of the tab edge hint that stays solid before the fade starts. */
+private const val TabEdgeSolidShare = 0.6f
+
 /** Horizontal share of the width where the accent gradient starts (and, mirrored, ends). */
 private const val AccentGradientSlant = 0.3f
 

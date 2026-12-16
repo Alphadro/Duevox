@@ -23,10 +23,9 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import com.appeks.duevox.core.design.theme.AppDimensions
-import com.appeks.duevox.core.design.theme.AppOpacity
 import com.appeks.duevox.core.design.theme.AppShapes
 import com.appeks.duevox.core.design.theme.appColors
-import com.appeks.duevox.core.design.theme.dropShadow
+import com.appeks.duevox.core.design.theme.softShadow
 
 /**
  * Shared card style of every chip ([AppSelectorChip], [AppActionChip], [AppIconChip]): `backgroundPrimary`
@@ -38,7 +37,7 @@ import com.appeks.duevox.core.design.theme.dropShadow
  * Internal on purpose: screens use the concrete chips, which decide the content and the
  * [contentColor]. Add a new chip by composing this container instead of copying its style.
  *
- * The shadow is drawn by `dropShadow` and looks the same on every API level. The chip is not a
+ * The shadow is the shared `softShadow` style and looks the same on every API level. The chip is not a
  * `Surface`, because `Surface(onClick)` adds the 48dp touch target after the caller's modifier,
  * which would size the shadow to the touch target instead of the visible chip.
  */
@@ -73,19 +72,7 @@ internal fun AppChipContainer(
                         .sizeIn(minWidth = minWidth, minHeight = minHeight)
                         .then(
                             if (showShadow) {
-                                Modifier
-                                    .dropShadow(
-                                        shape = shape,
-                                        color = colors.contentPrimary.copy(alpha = AppOpacity.ChipShadowAmbient),
-                                        blur = AppDimensions.ChipShadowAmbientBlur,
-                                        offsetY = AppDimensions.ChipShadowAmbientOffsetY,
-                                    )
-                                    .dropShadow(
-                                        shape = shape,
-                                        color = colors.contentPrimary.copy(alpha = AppOpacity.ChipShadowContact),
-                                        blur = AppDimensions.ChipShadowContactBlur,
-                                        offsetY = AppDimensions.ChipShadowContactOffsetY,
-                                    )
+                                Modifier.softShadow(shape, colors.contentPrimary)
                             } else {
                                 Modifier
                             },

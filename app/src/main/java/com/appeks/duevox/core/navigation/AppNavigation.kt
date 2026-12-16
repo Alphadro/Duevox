@@ -31,7 +31,10 @@ import com.appeks.duevox.features.components.InfoBannerScreen
 import com.appeks.duevox.features.components.NumberCirclesScreen
 import com.appeks.duevox.features.components.RadioButtonScreen
 import com.appeks.duevox.features.components.SearchFieldScreen
+import com.appeks.duevox.features.components.SegmentedSwitchScreen
+import com.appeks.duevox.features.components.TabsScreen
 import com.appeks.duevox.features.components.TagsScreen
+import com.appeks.duevox.features.components.ToggleScreen
 import com.appeks.duevox.features.home.HomeScreen
 import com.appeks.duevox.features.settings.SettingsDetailsScreen
 import com.appeks.duevox.features.settings.SettingsScreen
@@ -132,6 +135,15 @@ private fun AppNavHost(
                 onOpenSearchField = {
                     navController.navigate(AppRoute.SearchField.route) { launchSingleTop = true }
                 },
+                onOpenToggle = {
+                    navController.navigate(AppRoute.Toggle.route) { launchSingleTop = true }
+                },
+                onOpenSegmentedSwitch = {
+                    navController.navigate(AppRoute.SegmentedSwitch.route) { launchSingleTop = true }
+                },
+                onOpenTabs = {
+                    navController.navigate(AppRoute.Tabs.route) { launchSingleTop = true }
+                },
             )
         }
         composable(AppRoute.Buttons.route) { ButtonsScreen() }
@@ -148,6 +160,9 @@ private fun AppNavHost(
         composable(AppRoute.RadioButton.route) { RadioButtonScreen() }
         composable(AppRoute.CheckCircle.route) { CheckCircleScreen() }
         composable(AppRoute.SearchField.route) { SearchFieldScreen() }
+        composable(AppRoute.Toggle.route) { ToggleScreen() }
+        composable(AppRoute.SegmentedSwitch.route) { SegmentedSwitchScreen() }
+        composable(AppRoute.Tabs.route) { TabsScreen() }
         composable(AppRoute.Analytics.route) { AnalyticsScreen() }
         composable(AppRoute.Calendar.route) { CalendarScreen() }
         composable(AppRoute.Settings.route) {

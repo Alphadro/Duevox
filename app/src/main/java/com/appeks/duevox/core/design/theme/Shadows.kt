@@ -12,6 +12,26 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.ln
 
 /**
+ * The soft shadow style shared by chips and the segmented switch: two [dropShadow] layers (a
+ * wide faint ambient one and a tight contact one) in [color], normally `contentPrimary`. Sizes
+ * and opacities come from `AppDimensions.SoftShadow*` and `AppOpacity.SoftShadow*`, so the
+ * look is tuned in one place. The same rules as [dropShadow] apply: the element must be opaque.
+ */
+fun Modifier.softShadow(shape: Shape, color: Color): Modifier = this
+    .dropShadow(
+        shape = shape,
+        color = color.copy(alpha = AppOpacity.SoftShadowAmbient),
+        blur = AppDimensions.SoftShadowAmbientBlur,
+        offsetY = AppDimensions.SoftShadowAmbientOffsetY,
+    )
+    .dropShadow(
+        shape = shape,
+        color = color.copy(alpha = AppOpacity.SoftShadowContact),
+        blur = AppDimensions.SoftShadowContactBlur,
+        offsetY = AppDimensions.SoftShadowContactOffsetY,
+    )
+
+/**
  * Soft drop shadow drawn behind an opaque element, following its [shape].
  *
  * [blur] works like the Figma / CSS blur field (Gaussian, sigma = blur / 2), [color] carries

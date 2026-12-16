@@ -32,6 +32,9 @@ fun ComponentsScreen(
     onOpenRadioButton: () -> Unit,
     onOpenCheckCircle: () -> Unit,
     onOpenSearchField: () -> Unit,
+    onOpenToggle: () -> Unit,
+    onOpenSegmentedSwitch: () -> Unit,
+    onOpenTabs: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -109,6 +112,21 @@ fun ComponentsScreen(
         AppButton(
             text = stringResource(R.string.button_open_search_field),
             onClick = onOpenSearchField,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_toggle),
+            onClick = onOpenToggle,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_segmented_switch),
+            onClick = onOpenSegmentedSwitch,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_tabs),
+            onClick = onOpenTabs,
             modifier = Modifier.fillMaxWidth(),
         )
     }
