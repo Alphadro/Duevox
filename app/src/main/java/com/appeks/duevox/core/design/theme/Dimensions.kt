@@ -24,8 +24,10 @@ object AppDimensions {
 
     /** Trailing chevron of the selector and action chips. */
     val ChipArrowIconSize = 10.dp
+
     /** Glyph of the close cross in an icon chip. */
     val IconChipCloseIconSize = 8.dp
+
     // ---- Soft shadow shared by chips and the segmented switch (`softShadow`, contentPrimary) ----
     // Two layers: a wide faint ambient one and a tight contact one.
     val SoftShadowAmbientBlur = 16.dp
@@ -81,6 +83,21 @@ object AppDimensions {
 
     // ---- Option selector: specified by the design ----
     val OptionSelectorHeight = 35.dp
+
+    // ---- Calendar: NOT specified, measured from the reference image ----
+    val CalendarDayHeight = 40.dp
+    val CalendarDayCircleSize = 28.dp
+    val CalendarRangeBandHeight = 33.dp
+    val CalendarMarkerSize = 5.dp
+
+    /** Ring around the selected day, outside its circle. The width is an estimate. */
+    val CalendarSelectedStrokeWidth = 3.dp
+
+    /** How far the circle of a selected single day moves down in a calendar that shows markers. An estimate. */
+    val CalendarSelectedMarkerDayOffset = 3.dp
+
+    /** How much each marker dot of a day covers the previous one. An estimate. */
+    val CalendarMarkerOverlap = 1.dp
 
     // ---- App logo (icon + app name): specified by the design ----
     val AppLogoHeight = 35.dp
@@ -205,6 +222,12 @@ object AppOpacity {
 
     /** Unselected item of the option selector (`contentPrimary`). */
     const val OptionSelectorUnselectedFill = 0.05f
+
+    /** Band behind the selected range of the calendar (`brandPrimary`). */
+    const val CalendarRangeFill = 0.10f
+
+    /** Ring around the selected day of the calendar (`contentPrimary`). */
+    const val CalendarSelectedStroke = 0.05f
 
     /** Track of the segmented switch (`contentPrimary`). */
     const val SegmentedSwitchTrack = 0.10f

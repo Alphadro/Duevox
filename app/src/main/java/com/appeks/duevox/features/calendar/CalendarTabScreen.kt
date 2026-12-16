@@ -13,7 +13,7 @@ import com.appeks.duevox.core.design.theme.appColors
 
 /** TODO: placeholder used only to verify navigation. Replace with the real screen. */
 @Composable
-fun CalendarScreen(modifier: Modifier = Modifier) {
+fun CalendarTabScreen(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,

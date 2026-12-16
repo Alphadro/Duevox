@@ -38,6 +38,7 @@ fun ComponentsScreen(
     onOpenHeaders: () -> Unit,
     onOpenSelectableList: () -> Unit,
     onOpenOptionSelector: () -> Unit,
+    onOpenCalendar: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -145,6 +146,11 @@ fun ComponentsScreen(
         AppButton(
             text = stringResource(R.string.button_open_option_selector),
             onClick = onOpenOptionSelector,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_calendar),
+            onClick = onOpenCalendar,
             modifier = Modifier.fillMaxWidth(),
         )
     }

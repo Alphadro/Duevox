@@ -15,6 +15,9 @@ object AppShapes {
     /** Items of the option selector: full pill. */
     val OptionSelectorItem = CircleShape
 
+    /** Selected day of the calendar. */
+    val CalendarDay = CircleShape
+
     /** Display-only tags. */
     val Tag = RoundedCornerShape(20.dp)
 

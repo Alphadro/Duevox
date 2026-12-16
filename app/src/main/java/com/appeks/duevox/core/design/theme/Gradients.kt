@@ -51,10 +51,17 @@ val AppColors.segmentedSwitchGradient: Brush
         end = Offset.Infinite,
     )
 
-/** Selected item of the option selector: vertical, brandPrimary (top) to brandSecondary (bottom). */
 /** Selected item of the option selector: vertical, brandSecondary (top) to brandPrimary (bottom). */
 val AppColors.optionSelectorGradient: Brush
     get() = Brush.verticalGradient(listOf(brandSecondary, brandPrimary))
+
+/** Selected day of the calendar: top-right to bottom-left, brandSecondary to brandPrimary. */
+val AppColors.calendarDayGradient: Brush
+    get() = Brush.linearGradient(
+        colors = listOf(brandSecondary, brandPrimary),
+        start = Offset(Float.POSITIVE_INFINITY, 0f),
+        end = Offset(0f, Float.POSITIVE_INFINITY),
+    )
 
 /** Selected tab: horizontal linear gradient, left to right, from brandAccent to brandPrimary. */
 val AppColors.tabSelectedGradient: Brush

@@ -159,4 +159,9 @@
     <string name="option_compact">Compact</string>
     <string name="option_medium">Medium</string>
     <string name="option_large">Large</string>
+    <string name="button_open_calendar">Calendar</string>
+    <string name="calendar_previous_month">Previous month</string>
+    <string name="calendar_next_month">Next month</string>
+    <string name="calendar_apply">Apply</string>
+    <string name="calendar_day_summary">%1$s: %2$d items</string>
 </resources>
