@@ -2,6 +2,7 @@ package com.appeks.duevox.core.design.components
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -11,6 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.appeks.duevox.R
 import com.appeks.duevox.core.design.theme.AppDimensions
 import com.appeks.duevox.core.design.theme.AppOpacity
 import com.appeks.duevox.core.design.theme.AppShapes
@@ -37,6 +39,7 @@ enum class AppIconChipStyle {
  * Icon chip: a small round tappable card with a centered [icon] and an optional [badge].
  *
  * Built on [AppChipContainer], so it shares the card style of the other chips.
+ * Back and next chevrons are shifted toward their tip automatically (see [opticalOffsetX]).
  *
  * @param contentDescription what the chip does, read by screen readers.
  * @param contentColor tint of the icon.
@@ -82,7 +85,20 @@ fun AppIconChip(
         Icon(
             painter = painterResource(icon),
             contentDescription = contentDescription,
-            modifier = Modifier.size(iconSize),
+            modifier = Modifier
+                .offset(x = opticalOffsetX(icon))
+                .size(iconSize),
         )
     }
+}
+
+/**
+ * A chevron looks off-center when it is centered by its bounds, because its visual weight is on
+ * the open side. This moves it toward the tip. Every other icon stays in place.
+ */
+private fun opticalOffsetX(@DrawableRes icon: Int): Dp = when (icon) {
+    R.drawable.ic_chip_chevron_back -> -AppDimensions.ChevronOpticalOffset
+    R.drawable.ic_chevron_right -> AppDimensions.ChevronOpticalOffset
+    // No shift: the icon is already optically centered.
+    else -> 0.dp
 }

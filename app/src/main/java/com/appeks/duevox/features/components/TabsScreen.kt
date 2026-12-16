@@ -23,14 +23,15 @@ import com.appeks.duevox.core.design.components.AppTabsBackground
 import com.appeks.duevox.core.design.theme.AppSpacing
 
 /**
- * TODO: temporary showcase of the tabs, for visual checks. Every sample can be tapped.
+ * TODO: temporary showcase of the tabs, for visual checks. Every sample is changed by dragging;
+ * the tabs cannot be tapped.
  *
  * 1. Tinted background (the first design sample), selected tab in the middle.
  * 2. Surface background, selected tab first.
  * 3. Surface background, selected tab last, without an icon on the selected tab.
  * 4. Tinted background, no icons at all.
- * 5. Ten tabs on a Surface background: they do not fit, so the strip scrolls with a drag and
- *    the selected piece stays in the middle (tap any tab, including the first and the last).
+ * 5. Ten tabs on a Surface background: they do not fit, so the tabs scroll under the selected
+ *    piece, which stays in the middle (scroll to the end to select the first or the last tab).
  * 6. Ten tabs on a Tinted background, without an icon on the selected tab.
  */
 @Composable
@@ -84,7 +85,7 @@ private val sampleTabs = listOf(
     SampleTab(R.string.tab_sample_fonts, R.drawable.ic_badge_font),
 )
 
-/** One tappable sample; it owns the selection, like a screen would. */
+/** One draggable sample; it owns the selection, like a screen would. */
 @Composable
 private fun TabsSample(
     count: Int,

@@ -45,6 +45,9 @@ object AppDimensions {
     /** Smaller glyph of an icon chip, for chevrons and the close cross (both chip sizes). */
     val IconChipCompactIconSize = 12.dp
 
+    /** Shift of a chevron toward its tip inside a round chip, so that it looks centered. */
+    val ChevronOpticalOffset = 1.dp
+
     val StatusDotSize = 7.dp
     val StatusDotTopInset = 4.dp
     val StatusDotEndInset = 5.5.dp

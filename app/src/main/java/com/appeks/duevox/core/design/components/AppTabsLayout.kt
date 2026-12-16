@@ -39,7 +39,7 @@ internal class TabsFrame(
  * The selected piece wants to be in the middle of the viewport. While the tabs are long enough
  * on both sides of it, it stays there and the content moves under it. Near the two ends of the
  * content it cannot be centered, so the content stays still and the piece itself moves toward
- * the end tab. That is why the first and the last tabs can only be selected by a tap.
+ * the end tab. So the first and the last tabs are selected by scrolling to the end.
  *
  * @param tabWidths width of every tab when it is not selected.
  * @param extraWidths extra room of tab i while it holds the selected piece (its icon and the

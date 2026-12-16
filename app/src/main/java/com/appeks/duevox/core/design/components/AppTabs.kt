@@ -1,7 +1,6 @@
 package com.appeks.duevox.core.design.components
 
 import androidx.annotation.DrawableRes
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FloatExponentialDecaySpec
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animate
@@ -10,7 +9,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -23,7 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
@@ -51,6 +48,9 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
@@ -59,7 +59,6 @@ import com.appeks.duevox.R
 import com.appeks.duevox.core.design.theme.AppDimensions
 import com.appeks.duevox.core.design.theme.AppOpacity
 import com.appeks.duevox.core.design.theme.AppShapes
-import com.appeks.duevox.core.design.theme.AppSpacing
 import com.appeks.duevox.core.design.theme.appColors
 import com.appeks.duevox.core.design.theme.appTypography
 import com.appeks.duevox.core.design.theme.softShadow
@@ -91,39 +90,39 @@ enum class AppTabsBackground {
 }
 
 /**
- * Tabs: a row of options where exactly one is selected. Stateless: the caller owns
+ * Tabs: a scrolling strip of options where exactly one is selected. Stateless: the caller owns
  * [selectedIndex] and updates it from [onSelectedIndexChange].
  *
+ * The items are not tappable. The selection changes only by scrolling.
+ *
  * Look:
- * - The unselected tabs are glued together and share one rounded piece ([unselectedBackground]
- *   fill, full pill, soft shadow). The selected tab is a separate piece with a left-to-right
+ * - The unselected tabs are glued together in one strip ([unselectedBackground] fill, full
+ *   pill, soft shadow). The selected tab is a separate piece on top of it with a left-to-right
  *   gradient from `brandAccent` to `brandPrimary` and `onBrand` text and icon.
- * - Only the selected tab shows its icon (and only when [showSelectedIcon] is true).
+ * - Only the selected piece shows an icon (and only when [showSelectedIcon] is true).
  *   Unselected tabs are text only.
  * - Height 35dp. The texts of neighbouring tabs are 20dp apart (10dp padding on each side).
  * - Text is `setItemSubtitle`; unselected content is `contentPrimary`.
- * - No ripple or hover halo on press; the tab changing is the feedback.
  *
- * Two modes, chosen by the available width:
- * - **All tabs fit.** The tabs are laid out as they are, the selected piece sits in the row at
- *   its tab (the unselected tabs form one piece on each side of it), and a tap selects.
- * - **The tabs do not fit.** The strip is one rounded piece and the tabs scroll inside it with
- *   a normal drag or fling. The selected piece is detached from the tabs and tries to stay in
- *   the middle: on the first scroll from the first tab it slides toward the middle, then it
- *   stays there while the tabs move under it, and the tab that reaches it becomes selected
+ * Behaviour:
+ * - The strip is as wide as its tabs, or the available width when the tabs are wider. It starts
+ *   at the start edge.
+ * - A normal drag or fling scrolls it. The selected piece tries to stay in the middle: on the
+ *   first scroll from the first tab it slides toward the middle, then it stays there while the
+ *   tabs move under it, and the tab that reaches it becomes selected
  *   ([onSelectedIndexChange] is called while scrolling). At the end of the scroll it moves on
- *   toward the last tab. A scroll always settles with a tab selected. Because the first and
- *   the last tabs cannot reach the middle, a tap selects any tab: the selected piece and the
- *   tabs move to it. Small chevrons fade in at an edge while more tabs are hidden behind it;
- *   they are only a hint and cannot be pressed.
- *
- * The component fills the available width; the tabs start at the start edge.
+ *   toward the last tab, so the first and the last tabs are selected by scrolling to the end.
+ *   A scroll always settles with a tab selected.
+ * - When all tabs fit, nothing moves under the piece; the piece itself follows the drag from
+ *   tab to tab.
+ * - Small chevrons fade in at an edge while more tabs are hidden behind it; they are only a
+ *   hint and cannot be pressed.
  *
  * @param items the tabs, in logical order. Must not be empty.
  * @param selectedIndex index of the selected tab, in [items]. The caller must store the value
- * it gets from [onSelectedIndexChange]; the scrolling strip shows the tab it has scrolled to.
- * @param unselectedBackground fill of the unselected tabs (and of the scrolling strip).
- * @param showSelectedIcon whether the selected tab shows its icon.
+ * it gets from [onSelectedIndexChange]; the strip shows the tab it has scrolled to.
+ * @param unselectedBackground fill of the unselected tabs (and of the strip).
+ * @param showSelectedIcon whether the selected piece shows its icon.
  */
 @Composable
 fun AppTabs(
@@ -163,103 +162,32 @@ fun AppTabs(
         }
         items.map { item -> if (showSelectedIcon && item.icon != null) iconRoom else 0 }
     }
-    val pieceGap = with(density) { AppSpacing.Xs.roundToPx() }
 
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
         val availableWidth = if (constraints.hasBoundedWidth) constraints.maxWidth else Int.MAX_VALUE
-        // Worst case for any selection (the widest icon room, and three pieces with two gaps),
-        // so the mode never changes just because another tab is selected.
-        val oneRowWidth = tabWidths.sum() + (extraWidths.maxOrNull() ?: 0) + 2 * pieceGap
-        if (items.size < 2 || oneRowWidth <= availableWidth) {
-            TabsStatic(
-                items = items,
-                selectedIndex = selectedIndex,
-                onSelectedIndexChange = onSelectedIndexChange,
-                background = unselectedBackground,
-                showSelectedIcon = showSelectedIcon,
-            )
-        } else {
-            TabsScrolling(
-                items = items,
-                selectedIndex = selectedIndex,
-                onSelectedIndexChange = onSelectedIndexChange,
-                background = unselectedBackground,
-                showSelectedIcon = showSelectedIcon,
-                tabWidths = tabWidths,
-                extraWidths = extraWidths,
-                viewportWidth = availableWidth,
-            )
-        }
-    }
-}
-
-/** All tabs fit: the selected piece sits in the row, with a group of unselected tabs each side. */
-@Composable
-private fun TabsStatic(
-    items: List<AppTabItem>,
-    selectedIndex: Int,
-    onSelectedIndexChange: (Int) -> Unit,
-    background: AppTabsBackground,
-    showSelectedIcon: Boolean,
-) {
-    Row(
-        modifier = Modifier.selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(AppSpacing.Xs),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (selectedIndex > 0) {
-            TabsGroup(
-                items = items,
-                indices = 0 until selectedIndex,
-                background = background,
-                onSelect = onSelectedIndexChange,
-            )
-        }
-        TabContent(
-            item = items[selectedIndex],
-            selected = true,
-            showIcon = showSelectedIcon,
-            onClick = { onSelectedIndexChange(selectedIndex) },
-            modifier = Modifier.selectedPiece(),
+        // Worst case for any selection (the widest icon room), so the strip never changes its
+        // width just because another tab is selected.
+        val contentWidth = tabWidths.sum() + (extraWidths.maxOrNull() ?: 0)
+        TabsScrolling(
+            items = items,
+            selectedIndex = selectedIndex,
+            onSelectedIndexChange = onSelectedIndexChange,
+            background = unselectedBackground,
+            showSelectedIcon = showSelectedIcon,
+            tabWidths = tabWidths,
+            extraWidths = extraWidths,
+            viewportWidth = minOf(contentWidth, availableWidth),
         )
-        if (selectedIndex < items.lastIndex) {
-            TabsGroup(
-                items = items,
-                indices = selectedIndex + 1..items.lastIndex,
-                background = background,
-                onSelect = onSelectedIndexChange,
-            )
-        }
-    }
-}
-
-/** One piece that holds the glued unselected tabs [indices]. */
-@Composable
-private fun TabsGroup(
-    items: List<AppTabItem>,
-    indices: IntRange,
-    background: AppTabsBackground,
-    onSelect: (Int) -> Unit,
-) {
-    Row(modifier = Modifier.unselectedPiece(background)) {
-        for (index in indices) {
-            TabContent(
-                item = items[index],
-                selected = false,
-                showIcon = false,
-                onClick = { onSelect(index) },
-            )
-        }
     }
 }
 
 /**
- * The tabs do not fit: one strip whose tabs scroll under the selected piece.
+ * One strip whose tabs scroll under the selected piece, [viewportWidth] px wide.
  *
  * The only state is [position], the fractional index of the tab under the selected piece (see
- * [TabsFocusLayout]). A drag changes it directly, a release settles it on a whole tab, a tap
- * or a new [selectedIndex] animates it to that tab. It is read only while measuring and
- * drawing, so scrolling does not recompose.
+ * [TabsFocusLayout]). A drag changes it directly, a release settles it on a whole tab, and a
+ * new [selectedIndex] from outside animates it to that tab. It is read only while measuring
+ * and drawing, so scrolling does not recompose.
  */
 @Composable
 private fun TabsScrolling(
@@ -320,11 +248,6 @@ private fun TabsScrolling(
         }
     }
 
-    fun select(index: Int) {
-        commit(index)
-        animateTo(index, velocity = 0f, notify = false)
-    }
-
     // A selection that came from outside (not from this strip): move the strip to it.
     LaunchedEffect(selectedIndex) {
         val busy = motion.dragging || motion.job?.isActive == true
@@ -342,9 +265,10 @@ private fun TabsScrolling(
         commit(position.floatValue.roundToInt().coerceIn(0, lastIndex))
     }
 
+    val viewportWidthDp = with(LocalDensity.current) { viewportWidth.toDp() }
     Box(
         modifier = Modifier
-            .fillMaxWidth()
+            .width(viewportWidthDp)
             .height(AppDimensions.TabHeight)
             .draggable(
                 state = dragState,
@@ -381,7 +305,6 @@ private fun TabsScrolling(
                 focus = focus,
                 position = { position.floatValue },
                 shownIndex = shownIndex,
-                onSelect = ::select,
             )
             TabsEdgeHint(
                 atStart = true,
@@ -426,18 +349,11 @@ private fun TabsScrollingItems(
     focus: TabsFocusLayout,
     position: () -> Float,
     shownIndex: Int,
-    onSelect: (Int) -> Unit,
 ) {
     Layout(
         content = {
             items.forEachIndexed { index, item ->
-                TabContent(
-                    item = item,
-                    selected = false,
-                    showIcon = false,
-                    semanticsSelected = index == shownIndex,
-                    onClick = { onSelect(index) },
-                )
+                TabContent(item = item, selected = index == shownIndex)
             }
         },
         modifier = Modifier
@@ -549,72 +465,34 @@ private fun TabsEdgeHint(
     }
 }
 
+/**
+ * Text of one tab inside the strip. Not clickable: the selection follows the scroll. [selected]
+ * is only for accessibility, the selected piece itself is drawn by [TabsFocusPiece].
+ */
 @Composable
 private fun TabContent(
     item: AppTabItem,
     selected: Boolean,
-    showIcon: Boolean,
-    onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    semanticsSelected: Boolean = selected,
 ) {
-    val colors = MaterialTheme.appColors
-    val contentColor by animateColorAsState(
-        targetValue = if (selected) colors.onBrand else colors.contentPrimary,
-        label = "tabContentColor",
-    )
     Row(
         modifier = modifier
             .height(AppDimensions.TabHeight)
-            .selectable(
-                selected = semanticsSelected,
-                onClick = onClick,
-                role = Role.Tab,
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-            )
+            .semantics {
+                role = Role.Tab
+                this.selected = selected
+            }
             .padding(horizontal = AppDimensions.TabHorizontalPadding),
-        horizontalArrangement = Arrangement.spacedBy(AppDimensions.TabContentSpacing),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (showIcon && item.icon != null) {
-            Icon(
-                painter = painterResource(item.icon),
-                // Decorative: the text next to it names the tab.
-                contentDescription = null,
-                tint = contentColor,
-                modifier = Modifier.size(AppDimensions.TabIconSize),
-            )
-        }
         Text(
             text = item.text,
             style = MaterialTheme.appTypography.setItemSubtitle,
-            color = contentColor,
+            color = MaterialTheme.appColors.contentPrimary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
     }
-}
-
-/** Soft shadow, clip and gradient of the selected tab piece, all in [AppShapes.Tab]. */
-@Composable
-private fun Modifier.selectedPiece(): Modifier {
-    val colors = MaterialTheme.appColors
-    val shape = AppShapes.Tab
-    return this
-        .softShadow(shape, colors.contentPrimary)
-        .clip(shape)
-        .background(colors.tabSelectedGradient)
-}
-
-/** Soft shadow, clip and fill of a piece of unselected tabs, all in [AppShapes.Tab]. */
-@Composable
-private fun Modifier.unselectedPiece(background: AppTabsBackground): Modifier {
-    val shape = AppShapes.Tab
-    return this
-        .softShadow(shape, MaterialTheme.appColors.contentPrimary)
-        .clip(shape)
-        .background(background.fillColor())
 }
 
 /**
