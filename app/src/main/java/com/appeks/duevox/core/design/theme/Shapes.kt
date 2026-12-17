@@ -9,6 +9,15 @@ object AppShapes {
     val Button = RoundedCornerShape(50.dp)
     val Chip = RoundedCornerShape(20.dp)
 
+    /** Content cards, such as the monthly expenses card. */
+    val Card = RoundedCornerShape(15.dp)
+
+    /** Image in the leading frame of a transaction card. */
+    val ItemImage = RoundedCornerShape(15.dp)
+
+    /** Progress bar: the track and the fill. */
+    val ProgressBar = CircleShape
+
     /** Selectable list item (selected background and ripple). */
     val ListItem = RoundedCornerShape(10.dp)
 

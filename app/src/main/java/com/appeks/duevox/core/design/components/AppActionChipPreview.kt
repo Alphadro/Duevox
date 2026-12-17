@@ -1,6 +1,8 @@
 package com.appeks.duevox.core.design.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -45,6 +47,21 @@ private fun AppActionChipGallery() {
                 trailingIcon = R.drawable.ic_chevron_right,
             )
             AppActionChip(text = stringResource(R.string.chip_skip), onClick = {})
+            // Translucent fill, shown over a colored surface so the see-through is visible.
+            Box(
+                modifier = Modifier
+                    .background(MaterialTheme.appColors.brandSecondary)
+                    .padding(AppSpacing.Sm),
+            ) {
+                AppActionChip(
+                    text = stringResource(R.string.chip_view_analytics),
+                    onClick = {},
+                    fill = AppActionChipFill.Translucent,
+                    textStyle = MaterialTheme.appTypography.setItemSubtitle,
+                    leadingIcon = R.drawable.ic_analytics_bars,
+                    trailingIcon = R.drawable.ic_chevron_right,
+                )
+            }
         }
     }
 }

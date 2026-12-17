@@ -59,6 +59,10 @@ private fun AppIconBadgeGallery() {
                     tone = AppIconBadgeTone.Brand,
                     size = AppIconBadgeSize.ExtraSmall,
                 )
+                AppIconBadge(
+                    icon = R.drawable.ic_badge_flame,
+                    tone = AppIconBadgeTone.WarningTonal,
+                )
             }
             Row(
                 horizontalArrangement = Arrangement.spacedBy(AppSpacing.Sm),

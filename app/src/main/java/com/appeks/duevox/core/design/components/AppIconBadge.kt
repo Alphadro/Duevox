@@ -9,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
@@ -17,6 +18,9 @@ import com.appeks.duevox.core.design.theme.AppOpacity
 import com.appeks.duevox.core.design.theme.AppShapes
 import com.appeks.duevox.core.design.theme.accentGradient
 import com.appeks.duevox.core.design.theme.appColors
+import com.appeks.duevox.core.design.theme.brandGradient
+import com.appeks.duevox.core.design.theme.successGradient
+import com.appeks.duevox.core.design.theme.warningGradient
 
 /** Color role of an [AppIconBadge]. */
 enum class AppIconBadgeTone {
@@ -32,11 +36,23 @@ enum class AppIconBadgeTone {
     /** `accent` at tonal opacity, `accent` icon. */
     AccentTonal,
 
+    /** `warning` at tonal opacity, `warning` icon. */
+    WarningTonal,
+
     /** `accentLight` to `accent` gradient, `onBrand` icon. */
     AccentGradient,
 
     /** `success` fill, `onBrand` icon. */
     Success,
+
+    /** `brandSecondary` (top) to `brandPrimary` (bottom) gradient, `onBrand` icon. */
+    BrandGradient,
+
+    /** `successLight` (top) to `success` (bottom) gradient, `onBrand` icon. */
+    SuccessGradient,
+
+    /** `warningLight` (top) to `warning` (bottom) gradient, `onBrand` icon. */
+    WarningGradient,
 }
 
 /** Side length of an [AppIconBadge]. */
@@ -84,16 +100,31 @@ fun AppIconBadge(
         AppIconBadgeTone.Brand -> colors.brandPrimary.copy(alpha = AppOpacity.TonalFill)
         AppIconBadgeTone.Info -> colors.info.copy(alpha = AppOpacity.TonalFill)
         AppIconBadgeTone.AccentTonal -> colors.accent.copy(alpha = AppOpacity.TonalFill)
+        AppIconBadgeTone.WarningTonal -> colors.warning.copy(alpha = AppOpacity.TonalFill)
         AppIconBadgeTone.Success -> colors.success
         // Not used: the gradient brush below replaces the fill.
-        AppIconBadgeTone.AccentGradient -> Color.Transparent
+        AppIconBadgeTone.AccentGradient,
+        AppIconBadgeTone.BrandGradient,
+        AppIconBadgeTone.SuccessGradient,
+        AppIconBadgeTone.WarningGradient -> Color.Transparent
+    }
+    val gradient: Brush? = when (tone) {
+        AppIconBadgeTone.AccentGradient -> colors.accentGradient
+        AppIconBadgeTone.BrandGradient -> colors.brandGradient
+        AppIconBadgeTone.SuccessGradient -> colors.successGradient
+        AppIconBadgeTone.WarningGradient -> colors.warningGradient
+        else -> null
     }
     val contentColor = when (tone) {
         AppIconBadgeTone.Background,
         AppIconBadgeTone.Brand -> colors.brandPrimary
         AppIconBadgeTone.Info -> colors.info
         AppIconBadgeTone.AccentTonal -> colors.accent
+        AppIconBadgeTone.WarningTonal -> colors.warning
         AppIconBadgeTone.AccentGradient,
+        AppIconBadgeTone.BrandGradient,
+        AppIconBadgeTone.SuccessGradient,
+        AppIconBadgeTone.WarningGradient,
         AppIconBadgeTone.Success -> colors.onBrand
     }
 
@@ -101,8 +132,8 @@ fun AppIconBadge(
         modifier = modifier
             .size(size.dimension)
             .then(
-                if (tone == AppIconBadgeTone.AccentGradient) {
-                    Modifier.background(colors.accentGradient, badgeShape)
+                if (gradient != null) {
+                    Modifier.background(gradient, badgeShape)
                 } else {
                     Modifier.background(containerColor, badgeShape)
                 },

@@ -48,6 +48,10 @@ fun IconBadgesScreen(modifier: Modifier = Modifier) {
             tone = AppIconBadgeTone.Brand,
             size = AppIconBadgeSize.ExtraSmall,
         )
+        AppIconBadge(
+            icon = R.drawable.ic_badge_flame,
+            tone = AppIconBadgeTone.WarningTonal,
+        )
 
         // Circles.
         AppIconBadge(

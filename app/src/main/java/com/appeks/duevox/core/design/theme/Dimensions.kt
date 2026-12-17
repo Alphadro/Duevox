@@ -4,6 +4,12 @@ import androidx.compose.ui.unit.dp
 
 /** Central dimension tokens. */
 object AppDimensions {
+    /**
+     * Minimum touch target of the platform (48dp). Chips and the info banner reserve it around
+     * their smaller visible shape, which adds transparent space above and below them.
+     */
+    val MinTouchTarget = 48.dp
+
     val ButtonHeight = 45.dp
     val ButtonHeightLarge = 50.dp
     val ButtonHorizontalPadding = 20.dp
@@ -20,10 +26,15 @@ object AppDimensions {
     val ChipHorizontalPadding = 16.dp
     val ChipContentSpacing = 6.dp
     val ChipImageSize = 16.dp
-    val ChipIconSize = 16.dp
 
-    /** Trailing chevron of the selector and action chips. */
+    /** Leading icon of the action chip. Reduced from 16dp (then 12dp) so it does not dominate the label. */
+    val ChipIconSize = 10.dp
+
+    /** Trailing chevron of the selector chip. */
     val ChipArrowIconSize = 10.dp
+
+    /** Trailing chevron of the action chip. Slightly smaller than the selector chip chevron. */
+    val ActionChipArrowIconSize = 8.dp
 
     /** Glyph of the close cross in an icon chip. */
     val IconChipCloseIconSize = 8.dp
@@ -62,7 +73,8 @@ object AppDimensions {
     val TagHeightLarge = 23.dp
     val TagHorizontalPadding = 5.dp
     val TagContentSpacing = 5.dp
-    val TagIconSize = 15.dp
+    /** Reduced from 15dp so the icon does not dominate the tag text. */
+    val TagIconSize = 14.dp
 
     // ---- Icon badge (display-only rounded square; sizes measured from the reference) ----
     val IconBadgeSizeExtraLarge = 50.dp
@@ -71,6 +83,42 @@ object AppDimensions {
     val IconBadgeSizeSmall = 36.dp
     val IconBadgeSizeCompact = 35.dp
     val IconBadgeSizeExtraSmall = 30.dp
+
+    // ---- Count card (height specified by the design; icon-to-text gap specified by the owner) ----
+    val CountCardHeight = 60.dp
+    val CountCardContentSpacing = 10.dp
+
+    // TODO(designer): estimated from the reference image; confirm or replace.
+    val CountCardChevronSize = 10.dp
+
+    // ---- Transaction card: height and icon-to-text gap specified by the owner ----
+    // The 45dp leading frame reuses IconBadgeSizeLarge.
+    val TransactionCardHeight = 60.dp
+    val TransactionCardContentSpacing = 10.dp
+
+    /**
+     * Space between the start edge of a transaction card and its leading frame. It equals the
+     * space above and below the frame, (card height - frame) / 2, so the frame keeps the same
+     * margin on the top, bottom and start sides.
+     */
+    val TransactionCardLeadingInset = (TransactionCardHeight - IconBadgeSizeLarge) / 2
+
+    /** Gap between two stacked transaction cards (Home list, showcase, preview). */
+    val TransactionCardSpacing = 10.dp
+
+    // TODO(designer): estimated from the reference image; confirm or replace each of these.
+    val TransactionCardProgressHeight = 4.dp
+    val TransactionCardChevronSize = 10.dp
+
+    // ---- Section header ----
+    // TODO(designer): estimated from the reference image; confirm or replace.
+    val SectionHeaderChevronSize = 10.dp
+
+    // ---- Monthly expenses card: height specified by the design ----
+    val ExpensesCardHeight = 138.dp
+
+    // TODO(designer): estimated from the reference image; confirm or replace.
+    val ExpensesVisibilityIconSize = 20.dp
 
     // ---- Number circle: specified by the design ----
     val NumberCircleSize = 30.dp
@@ -202,7 +250,22 @@ object AppOpacity {
      * TODO(designer): still 5%; confirm whether it should use [TonalFill] too.
      */
     const val AccentTonalFill = 0.05f
+
+    /**
+     * Fill of a translucent action chip (`backgroundPrimary`), for chips drawn over an
+     * illustration, such as "View Analytics" on the Home expenses card.
+     */
+    const val ActionChipTranslucentFill = 0.70f
     const val TonalBorder = 0.30f
+
+    /** Title and chevron of the count card (`contentPrimary`). */
+    const val CountCardSecondaryContent = 0.5f
+
+    /** Subtitle and chevron of the transaction card (`contentPrimary`). */
+    const val TransactionCardSecondaryContent = 0.5f
+
+    /** Empty part of the installment progress bar of the transaction card (`contentPrimary`). */
+    const val TransactionProgressTrack = 0.10f
 
     /** Icon and label of an unselected bottom navigation item (`contentPrimary`). */
     const val InactiveContent = 0.5f

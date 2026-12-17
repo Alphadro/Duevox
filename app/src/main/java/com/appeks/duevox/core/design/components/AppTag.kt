@@ -32,6 +32,9 @@ enum class AppTagTone {
 
     /** `brandPrimary` at low opacity, `brandPrimary` content. */
     Brand,
+
+    /** `warning` at low opacity, `warning` content. */
+    Warning,
 }
 
 /** Minimum height of an [AppTag]. */
@@ -61,11 +64,13 @@ fun AppTag(
         AppTagTone.Success -> colors.successLight.copy(alpha = AppOpacity.TonalFill)
         AppTagTone.Error -> colors.error.copy(alpha = AppOpacity.TonalFill)
         AppTagTone.Brand -> colors.brandPrimary.copy(alpha = AppOpacity.TonalFill)
+        AppTagTone.Warning -> colors.warning.copy(alpha = AppOpacity.TonalFill)
     }
     val contentColor = when (tone) {
         AppTagTone.Success -> colors.success
         AppTagTone.Error -> colors.error
         AppTagTone.Brand -> colors.brandPrimary
+        AppTagTone.Warning -> colors.warning
     }
 
 

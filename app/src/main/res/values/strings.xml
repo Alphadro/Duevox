@@ -164,4 +164,33 @@
     <string name="calendar_next_month">Next month</string>
     <string name="calendar_apply">Apply</string>
     <string name="calendar_day_summary">%1$s: %2$d items</string>
+
+    <string name="home_monthly_expenses_title">Estimated Monthly Expenses</string>
+    <string name="home_amount_hidden">......</string>
+    <string name="home_hide_amount">Next month</string>
+    <string name="home_show_amount">Apply</string>
+    <string name="home_subscriptions">Subscriptions</string>
+    <string name="home_bills">Bills</string>
+    <string name="home_installments">Installments</string>
+    <string name="home_expirations">Expirations</string>
+    <!--  Transaction card  -->
+    <string name="transaction_installment_progress">%1$d/%2$d</string>
+    <string name="transaction_sample_car_loan">Car Loan</string>
+    <string name="transaction_sample_electricity_bill">Electricity Bill</string>
+    <string name="transaction_sample_google_one">Google One</string>
+    <string name="transaction_sample_adobe_creative_cloud">Adobe Creative Cloud</string>
+    <string name="transaction_sample_installment">Installment</string>
+    <string name="transaction_sample_due_soon">Due soon</string>
+    <string name="transaction_sample_free_trial">Free Trial</string>
+    <!--  Tag  -->
+    <string name="tag_due_soon">Due Soon</string>
+    <!--  Home  -->
+    <string name="home_your_subscriptions">Your Subscriptions</string>
+    <!--  Section header  -->
+    <string name="section_header_see_all">See All</string>
+    <string name="section_header_sample_title">Your Subscriptions</string>
+    <string name="section_header_sample_long_title">Your Upcoming Subscriptions and Bills This Month</string>
+    <!--  Components showcase  -->
+    <string name="button_open_transaction_cards">Transaction Cards</string>
+    <string name="button_open_section_header">Section Header</string>
 </resources>

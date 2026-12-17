@@ -41,5 +41,11 @@ fun TagsScreen(modifier: Modifier = Modifier) {
             tone = AppTagTone.Brand,
             size = AppTagSize.Medium,
         )
+        AppTag(
+            text = stringResource(R.string.tag_due_soon),
+            tone = AppTagTone.Warning,
+            size = AppTagSize.Large,
+            icon = R.drawable.ic_tag_clock,
+        )
     }
 }

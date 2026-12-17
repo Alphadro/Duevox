@@ -45,6 +45,8 @@ sealed class AppRoute(val route: String) {
     data object SelectableList : AppRoute("components/selectable-list")
     data object OptionSelector : AppRoute("components/option-selector")
     data object CalendarShowcase : AppRoute("components/calendar")
+    data object TransactionCards : AppRoute("components/transaction-cards")
+    data object SectionHeader : AppRoute("components/section-header")
 }
 
 /** Start destination of the app. */

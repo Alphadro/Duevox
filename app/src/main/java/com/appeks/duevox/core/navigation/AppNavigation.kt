@@ -34,11 +34,13 @@ import com.appeks.duevox.features.components.RadioButtonScreen
 import com.appeks.duevox.features.components.SearchFieldScreen
 import com.appeks.duevox.features.components.SegmentedSwitchScreen
 import com.appeks.duevox.features.components.CalendarScreen
+import com.appeks.duevox.features.components.SectionHeaderScreen
 import com.appeks.duevox.features.components.SelectableListScreen
 import com.appeks.duevox.features.components.OptionSelectorScreen
 import com.appeks.duevox.features.components.TabsScreen
 import com.appeks.duevox.features.components.TagsScreen
 import com.appeks.duevox.features.components.ToggleScreen
+import com.appeks.duevox.features.components.TransactionCardsScreen
 import com.appeks.duevox.features.home.HomeScreen
 import com.appeks.duevox.features.settings.SettingsDetailsScreen
 import com.appeks.duevox.features.settings.SettingsScreen
@@ -90,9 +92,7 @@ private fun AppNavHost(
     ) {
         composable(AppRoute.Home.route) {
             HomeScreen(
-                onOpenComponents = {
-                    navController.navigate(AppRoute.Components.route) { launchSingleTop = true }
-                },
+                onViewAnalytics = { navController.navigateToTab(AppRoute.Analytics.route) },
             )
         }
         composable(AppRoute.Components.route) {
@@ -160,6 +160,12 @@ private fun AppNavHost(
                 onOpenCalendar = {
                     navController.navigate(AppRoute.CalendarShowcase.route) { launchSingleTop = true }
                 },
+                onOpenTransactionCards = {
+                    navController.navigate(AppRoute.TransactionCards.route) { launchSingleTop = true }
+                },
+                onOpenSectionHeader = {
+                    navController.navigate(AppRoute.SectionHeader.route) { launchSingleTop = true }
+                },
             )
         }
         composable(AppRoute.Buttons.route) { ButtonsScreen() }
@@ -183,11 +189,16 @@ private fun AppNavHost(
         composable(AppRoute.SelectableList.route) { SelectableListScreen() }
         composable(AppRoute.OptionSelector.route) { OptionSelectorScreen() }
         composable(AppRoute.CalendarShowcase.route) { CalendarScreen() }
+        composable(AppRoute.TransactionCards.route) { TransactionCardsScreen() }
+        composable(AppRoute.SectionHeader.route) { SectionHeaderScreen() }
         composable(AppRoute.Analytics.route) { AnalyticsScreen() }
         composable(AppRoute.Calendar.route) { CalendarTabScreen() }
         composable(AppRoute.Settings.route) {
             SettingsScreen(
                 onOpenDetails = { navController.navigate(AppRoute.SettingsDetails.route) },
+                onOpenComponents = {
+                    navController.navigate(AppRoute.Components.route) { launchSingleTop = true }
+                },
             )
         }
         composable(AppRoute.SettingsDetails.route) { SettingsDetailsScreen() }

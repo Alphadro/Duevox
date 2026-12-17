@@ -17,6 +17,18 @@ val AppColors.primaryButtonGradient: Brush
         end = Offset(Float.POSITIVE_INFINITY, 0f),
     )
 
+/** Vertical gradient: brandSecondary at the top, brandPrimary at the bottom. */
+val AppColors.brandGradient: Brush
+    get() = Brush.verticalGradient(listOf(brandSecondary, brandPrimary))
+
+/** Vertical gradient: successLight at the top, success at the bottom. */
+val AppColors.successGradient: Brush
+    get() = Brush.verticalGradient(listOf(successLight, success))
+
+/** Vertical gradient: warningLight at the top, warning at the bottom. */
+val AppColors.warningGradient: Brush
+    get() = Brush.verticalGradient(listOf(warningLight, warning))
+
 /**
  * Nearly vertical linear gradient from accentLight to accent: it starts at the top, slightly
  * to the left, and ends at the bottom, slightly to the right.
