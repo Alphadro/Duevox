@@ -114,6 +114,25 @@ object AppDimensions {
     // TODO(designer): estimated from the reference image; confirm or replace.
     val SectionHeaderChevronSize = 10.dp
 
+    // ---- Floating action button: sizes specified by the design ----
+    // The menu is as tall as the button, so both use FabSize.
+    val FabSize = 54.dp
+    val FabMenuDividerHeight = 22.dp
+    val FabMenuDividerWidth = 1.dp
+
+    /** Total width of the open button: the menu and the button together. */
+    val FabExpandedWidth = 175.dp
+
+    /**
+     * Width of one menu item. The two items and the divider fill the open width left of the
+     * button, so a change of [FabExpandedWidth] spreads the items out or in.
+     */
+    val FabMenuItemWidth = (FabExpandedWidth - FabSize - FabMenuDividerWidth) / 2
+
+    // TODO(designer): estimated; confirm or replace each of these.
+    val FabIconSize = 20.dp
+    val FabMenuIconSize = 18.dp
+
     // ---- Monthly expenses card: height specified by the design ----
     val ExpensesCardHeight = 138.dp
 
@@ -250,6 +269,9 @@ object AppOpacity {
      * TODO(designer): still 5%; confirm whether it should use [TonalFill] too.
      */
     const val AccentTonalFill = 0.05f
+
+    /** Vertical divider between the two items of the floating action button menu (`brandPrimary`). */
+    const val FabMenuDivider = 0.20f
 
     /**
      * Fill of a translucent action chip (`backgroundPrimary`), for chips drawn over an

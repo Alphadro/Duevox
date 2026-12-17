@@ -193,4 +193,8 @@
     <!--  Components showcase  -->
     <string name="button_open_transaction_cards">Transaction Cards</string>
     <string name="button_open_section_header">Section Header</string>
+    <string name="fab_add_transaction">Add transaction</string>
+    <string name="fab_close_menu">Close menu</string>
+    <string name="home_fab_add_by_voice">Add by voice</string>
+    <string name="home_fab_add_manually">Add manually</string>
 </resources>

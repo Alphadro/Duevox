@@ -72,6 +72,15 @@ object AppShapes {
     /** Toggle: the track and the thumb. */
     val Toggle = CircleShape
 
+    /** Floating action button: a circle. */
+    val Fab = CircleShape
+
+    /**
+     * Menu of the floating action button: a full pill, as tall as the button.
+     * TODO(designer): the corner radius is not specified; confirm.
+     */
+    val FabMenu = CircleShape
+
     /** Bottom navigation bar: rounded top corners only. */
     val BottomBar = RoundedCornerShape(
         topStart = AppDimensions.BottomBarCornerRadius,
