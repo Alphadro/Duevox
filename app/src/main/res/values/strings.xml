@@ -197,4 +197,7 @@
     <string name="fab_close_menu">Close menu</string>
     <string name="home_fab_add_by_voice">Add by voice</string>
     <string name="home_fab_add_manually">Add manually</string>
+
+    <string name="swipe_action_pay">Pay</string>
+    <string name="swipe_action_cancel">Cancel</string>
 </resources>

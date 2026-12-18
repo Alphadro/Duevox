@@ -110,6 +110,22 @@ object AppDimensions {
     val TransactionCardProgressHeight = 4.dp
     val TransactionCardChevronSize = 10.dp
 
+    // ---- Swipe action buttons (Pay, Cancel) revealed by dragging a card ----
+    /** Width of one swipe action button. Specified by the owner; the height follows the card. */
+    val SwipeActionWidth = 60.dp
+
+    /**
+     * Gap between a card and its first swipe action button, and between two buttons. Specified
+     * by the owner as 5dp, which is not on the [AppSpacing] scale.
+     */
+    val SwipeActionSpacing = 5.dp
+
+    // TODO(designer): estimated from the reference image; confirm or replace.
+    val SwipeActionIconSize = 14.dp
+
+    // TODO(designer): estimated; the owner asked for the icon to sit closer to the label.
+    val SwipeActionContentSpacing = 2.dp
+
     // ---- Section header ----
     // TODO(designer): estimated from the reference image; confirm or replace.
     val SectionHeaderChevronSize = 10.dp

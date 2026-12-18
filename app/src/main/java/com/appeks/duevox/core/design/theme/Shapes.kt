@@ -12,6 +12,9 @@ object AppShapes {
     /** Content cards, such as the monthly expenses card. */
     val Card = RoundedCornerShape(15.dp)
 
+    /** Swipe action buttons (Pay, Cancel) revealed behind a card. Radius specified by the owner. */
+    val SwipeAction = RoundedCornerShape(15.dp)
+
     /** Image in the leading frame of a transaction card. */
     val ItemImage = RoundedCornerShape(15.dp)
 

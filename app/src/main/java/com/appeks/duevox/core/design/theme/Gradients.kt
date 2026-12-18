@@ -53,6 +53,18 @@ val AppColors.radioButtonGradient: Brush
     get() = Brush.verticalGradient(listOf(brandAccent, brandPrimary))
 
 /**
+ * Diagonal linear gradient from the top-left corner to the bottom-right corner: warning to error.
+ *
+ * TODO(designer): the direction is an estimate from the reference image; confirm or replace.
+ */
+val AppColors.warningErrorGradient: Brush
+    get() = Brush.linearGradient(
+        colors = listOf(warning, error),
+        start = Offset.Zero,
+        end = Offset.Infinite,
+    )
+
+/**
  * Selected pill of the segmented switch: linear gradient from the top-left corner to the
  * bottom-right corner, from brandSecondary to brandPrimary.
  */

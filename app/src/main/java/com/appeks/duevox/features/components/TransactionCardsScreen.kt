@@ -11,6 +11,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.appeks.duevox.R
 import com.appeks.duevox.core.design.components.AppIconBadgeTone
+import com.appeks.duevox.core.design.components.AppSwipeAction
+import com.appeks.duevox.core.design.components.AppSwipeActionType
+import com.appeks.duevox.core.design.components.AppSwipeableCard
 import com.appeks.duevox.core.design.components.AppTag
 import com.appeks.duevox.core.design.components.AppTagSize
 import com.appeks.duevox.core.design.components.AppTagTone
@@ -23,7 +26,9 @@ import com.appeks.duevox.core.design.theme.AppSpacing
 import java.time.LocalDate
 
 /**
- * TODO: temporary showcase of the transaction card (the four samples of the design reference).
+ * TODO: temporary showcase of the transaction card (the four samples of the design reference),
+ *  followed by the swipeable card with Pay only (Home), Cancel only, and Pay and Cancel
+ *  (Calendar).
  */
 @Composable
 fun TransactionCardsScreen(modifier: Modifier = Modifier) {
@@ -75,5 +80,31 @@ fun TransactionCardsScreen(modifier: Modifier = Modifier) {
             subtitleTone = AppTransactionSubtitleTone.Accent,
             onClick = {},
         )
+        // Swipeable: drag toward the start edge. Pay only, as on Home.
+        AppSwipeableCard(
+            actions = listOf(AppSwipeAction(AppSwipeActionType.Pay, onClick = {})),
+        ) { SwipeSampleCard() }
+        // Swipeable: Cancel only.
+        AppSwipeableCard(
+            actions = listOf(AppSwipeAction(AppSwipeActionType.Cancel, onClick = {})),
+        ) { SwipeSampleCard() }
+        // Swipeable: Pay and Cancel, as on Calendar.
+        AppSwipeableCard(
+            actions = listOf(
+                AppSwipeAction(AppSwipeActionType.Pay, onClick = {}),
+                AppSwipeAction(AppSwipeActionType.Cancel, onClick = {}),
+            ),
+        ) { SwipeSampleCard() }
     }
+}
+
+@Composable
+private fun SwipeSampleCard() {
+    AppTransactionCard(
+        title = stringResource(R.string.transaction_sample_google_one),
+        amount = "$15.99",
+        leading = AppTransactionLeading.Image(R.drawable.img_logo_google_one),
+        date = LocalDate.of(2026, 6, 15),
+        onClick = {},
+    )
 }
