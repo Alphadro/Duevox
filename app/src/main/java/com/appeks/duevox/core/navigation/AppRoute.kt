@@ -47,6 +47,10 @@ sealed class AppRoute(val route: String) {
     data object CalendarShowcase : AppRoute("components/calendar")
     data object TransactionCards : AppRoute("components/transaction-cards")
     data object SectionHeader : AppRoute("components/section-header")
+    data object CurrencyShareBar : AppRoute("components/currency-share-bar")
+    data object ProviderCard : AppRoute("components/provider-card")
+    data object HeavyPaymentDaysCard : AppRoute("components/heavy-payment-days-card")
+    data object TimelineDaySection : AppRoute("components/timeline-day-section")
 }
 
 /** Start destination of the app. */

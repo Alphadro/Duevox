@@ -48,13 +48,16 @@ enum class AppSwipeActionType(
  * - **Content:** the icon in `onBrand` and the label in `setItemTitle` in `onBrand`, placed
  *   [AppDimensions.SwipeActionContentSpacing] apart.
  *
- * The icon is decorative; the visible label names the action.
+ * The icon is decorative; the visible label names the action. By default it is the icon of
+ * [type]; pass [icon] to draw another one with the same fill and label (the provider card uses
+ * a trash can for Cancel).
  */
 @Composable
 fun AppSwipeActionButton(
     type: AppSwipeActionType,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    @DrawableRes icon: Int = type.icon,
 ) {
     val colors = MaterialTheme.appColors
     val fill = when (type) {
@@ -74,7 +77,7 @@ fun AppSwipeActionButton(
         ),
     ) {
         Icon(
-            painter = painterResource(type.icon),
+            painter = painterResource(icon),
             contentDescription = null,
             tint = colors.onBrand,
             modifier = Modifier.size(AppDimensions.SwipeActionIconSize),

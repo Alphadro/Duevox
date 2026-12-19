@@ -102,6 +102,8 @@ enum class AppTabsBackground {
  * - Only the selected piece shows an icon (and only when [showSelectedIcon] is true).
  *   Unselected tabs are text only.
  * - Height 35dp. The texts of neighbouring tabs are 20dp apart (10dp padding on each side).
+ *   The selected piece has more room: [AppDimensions.TabSelectedHorizontalPadding] on each
+ *   side of its content.
  * - Text is `setItemSubtitle`; unselected content is `contentPrimary`.
  *
  * Behaviour:
@@ -155,12 +157,19 @@ fun AppTabs(
             ).size.width + padding
         }
     }
-    // Extra room a tab needs while it is selected: its icon and the gap after it.
+    // Extra room a tab needs while it is selected: the wider padding on both sides of its
+    // content, plus its icon and the gap after it.
     val extraWidths = remember(items, showSelectedIcon, density) {
         val iconRoom = with(density) {
             AppDimensions.TabIconSize.roundToPx() + AppDimensions.TabContentSpacing.roundToPx()
         }
-        items.map { item -> if (showSelectedIcon && item.icon != null) iconRoom else 0 }
+        val selectedPadding = with(density) {
+            (AppDimensions.TabSelectedHorizontalPadding - AppDimensions.TabHorizontalPadding)
+                .roundToPx()
+        } * 2
+        items.map { item ->
+            selectedPadding + if (showSelectedIcon && item.icon != null) iconRoom else 0
+        }
     }
 
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {

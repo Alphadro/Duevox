@@ -41,6 +41,10 @@ fun ComponentsScreen(
     onOpenCalendar: () -> Unit,
     onOpenTransactionCards: () -> Unit,
     onOpenSectionHeader: () -> Unit,
+    onOpenCurrencyShareBar: () -> Unit,
+    onOpenProviderCard: () -> Unit,
+    onOpenHeavyPaymentDaysCard: () -> Unit,
+    onOpenTimelineDaySection: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -163,6 +167,26 @@ fun ComponentsScreen(
         AppButton(
             text = stringResource(R.string.button_open_section_header),
             onClick = onOpenSectionHeader,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_currency_share_bar),
+            onClick = onOpenCurrencyShareBar,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_provider_card),
+            onClick = onOpenProviderCard,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_heavy_payment_days_card),
+            onClick = onOpenHeavyPaymentDaysCard,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        AppButton(
+            text = stringResource(R.string.button_open_timeline_day_section),
+            onClick = onOpenTimelineDaySection,
             modifier = Modifier.fillMaxWidth(),
         )
     }

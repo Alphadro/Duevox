@@ -105,6 +105,25 @@ private fun AppIconBadgeGallery() {
                     shape = AppIconBadgeShape.Circle,
                 )
             }
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(AppSpacing.Sm),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                AppIconBadge(
+                    icon = R.drawable.ic_chip_notification,
+                    tone = AppIconBadgeTone.ErrorTonal,
+                )
+                AppIconBadge(
+                    icon = R.drawable.ic_badge_calendar,
+                    tone = AppIconBadgeTone.SuccessTonal,
+                )
+                // The icon keeps its own colors; only the badge fill comes from the tone.
+                AppIconBadge(
+                    icon = R.drawable.ic_badge_update,
+                    tone = AppIconBadgeTone.Background,
+                    tintIcon = false,
+                )
+            }
         }
     }
 }

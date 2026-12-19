@@ -39,6 +39,12 @@ enum class AppIconBadgeTone {
     /** `warning` at tonal opacity, `warning` icon. */
     WarningTonal,
 
+    /** `error` at tonal opacity, `error` icon. */
+    ErrorTonal,
+
+    /** `successLight` at tonal opacity, `success` icon; the same colors as a success [AppTag]. */
+    SuccessTonal,
+
     /** `accentLight` to `accent` gradient, `onBrand` icon. */
     AccentGradient,
 
@@ -78,6 +84,8 @@ enum class AppIconBadgeShape {
  * The icon is drawn at its drawable's own size and tinted with the tone's content color, the
  * same convention as [AppButton].
  *
+ * @param tintIcon `false` draws the icon in its own colors, for a multicolor drawable such as a
+ * brand logo; the tone then only gives the badge fill.
  * @param contentDescription leave `null` when the badge is decorative (the usual case, because
  * a label sits next to it); pass text only when the icon carries meaning on its own.
  */
@@ -88,6 +96,7 @@ fun AppIconBadge(
     tone: AppIconBadgeTone = AppIconBadgeTone.Background,
     size: AppIconBadgeSize = AppIconBadgeSize.Large,
     shape: AppIconBadgeShape = AppIconBadgeShape.RoundedSquare,
+    tintIcon: Boolean = true,
     contentDescription: String? = null,
 ) {
     val colors = MaterialTheme.appColors
@@ -101,6 +110,8 @@ fun AppIconBadge(
         AppIconBadgeTone.Info -> colors.info.copy(alpha = AppOpacity.TonalFill)
         AppIconBadgeTone.AccentTonal -> colors.accent.copy(alpha = AppOpacity.TonalFill)
         AppIconBadgeTone.WarningTonal -> colors.warning.copy(alpha = AppOpacity.TonalFill)
+        AppIconBadgeTone.ErrorTonal -> colors.error.copy(alpha = AppOpacity.TonalFill)
+        AppIconBadgeTone.SuccessTonal -> colors.successLight.copy(alpha = AppOpacity.TonalFill)
         AppIconBadgeTone.Success -> colors.success
         // Not used: the gradient brush below replaces the fill.
         AppIconBadgeTone.AccentGradient,
@@ -121,6 +132,8 @@ fun AppIconBadge(
         AppIconBadgeTone.Info -> colors.info
         AppIconBadgeTone.AccentTonal -> colors.accent
         AppIconBadgeTone.WarningTonal -> colors.warning
+        AppIconBadgeTone.ErrorTonal -> colors.error
+        AppIconBadgeTone.SuccessTonal -> colors.success
         AppIconBadgeTone.AccentGradient,
         AppIconBadgeTone.BrandGradient,
         AppIconBadgeTone.SuccessGradient,
@@ -143,7 +156,7 @@ fun AppIconBadge(
         Icon(
             painter = painterResource(icon),
             contentDescription = contentDescription,
-            tint = contentColor,
+            tint = if (tintIcon) contentColor else Color.Unspecified,
         )
     }
 }

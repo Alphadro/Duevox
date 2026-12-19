@@ -19,15 +19,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.appeks.duevox.R
-import com.appeks.duevox.core.design.components.AppBrandTopBar
-import com.appeks.duevox.core.design.components.AppCountBadge
+import com.appeks.duevox.core.common.MainHeaderSampleData
 import com.appeks.duevox.core.design.components.AppExpandableFab
 import com.appeks.duevox.core.design.components.AppFabMenuItem
-import com.appeks.duevox.core.design.components.AppIconChip
-import com.appeks.duevox.core.design.components.AppIconChipSize
 import com.appeks.duevox.core.design.components.AppInfoBanner
+import com.appeks.duevox.core.design.components.AppMainTopBar
 import com.appeks.duevox.core.design.components.AppSectionHeader
-import com.appeks.duevox.core.design.components.AppSelectorChip
 import com.appeks.duevox.core.design.theme.AppDimensions
 import com.appeks.duevox.core.design.theme.AppSpacing
 import com.appeks.duevox.features.home.components.HomeCountCards
@@ -58,20 +55,7 @@ fun HomeScreen(
         ) {
             // No spacing in the arrangement: the gaps differ per section (see the constants below).
             Column {
-                // TODO: the currency and notification chips have no destination in the agreed scope yet.
-                AppBrandTopBar {
-                    AppSelectorChip(
-                        text = stringResource(R.string.chip_usd),
-                        onClick = {},
-                        leadingImage = R.drawable.img_flag_us,
-                    )
-                    AppIconChip(
-                        icon = R.drawable.ic_chip_notification,
-                        contentDescription = stringResource(R.string.icon_chip_reminders),
-                        onClick = {},
-                        size = AppIconChipSize.Medium,
-                    ) { AppCountBadge(count = HomeSampleData.NotificationCount) }
-                }
+                AppMainTopBar(notificationCount = MainHeaderSampleData.NotificationCount)
                 // TODO: the update banner has no destination in the agreed scope yet.
                 AppInfoBanner(
                     text = stringResource(R.string.banner_update_available),

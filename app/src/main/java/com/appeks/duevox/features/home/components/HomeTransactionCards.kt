@@ -17,7 +17,8 @@ import com.appeks.duevox.features.home.HomeTransaction
 /**
  * The transaction list of Home: one [AppTransactionCard] per item, [AppDimensions.TransactionCardSpacing] apart.
  *
- * Each card is dragged toward the start edge to reveal the Pay button (Home has no Cancel).
+ * Each card is dragged toward the start edge to reveal the buttons of [swipeActionTypes]: Pay
+ * only by default (Home has no Cancel); the Calendar timeline adds Cancel.
  *
  * TODO: the cards and the Pay action have no destination in the agreed scope yet, so they do not
  *  take callbacks.
@@ -26,8 +27,11 @@ import com.appeks.duevox.features.home.HomeTransaction
 fun HomeTransactionCards(
     transactions: List<HomeTransaction>,
     modifier: Modifier = Modifier,
+    swipeActionTypes: List<AppSwipeActionType> = listOf(AppSwipeActionType.Pay),
 ) {
-    val actions = remember { listOf(AppSwipeAction(AppSwipeActionType.Pay, onClick = {})) }
+    val actions = remember(swipeActionTypes) {
+        swipeActionTypes.map { type -> AppSwipeAction(type, onClick = {}) }
+    }
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(AppDimensions.TransactionCardSpacing),

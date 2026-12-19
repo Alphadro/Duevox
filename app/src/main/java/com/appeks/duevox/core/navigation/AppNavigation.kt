@@ -23,9 +23,11 @@ import com.appeks.duevox.features.components.ButtonsScreen
 import com.appeks.duevox.features.components.CheckCircleScreen
 import com.appeks.duevox.features.components.ChipsScreen
 import com.appeks.duevox.features.components.CircleChipsScreen
+import com.appeks.duevox.features.components.CurrencyShareBarScreen
 import com.appeks.duevox.features.components.ComponentsScreen
 import com.appeks.duevox.features.components.DateLabelScreen
 import com.appeks.duevox.features.components.HeadersScreen
+import com.appeks.duevox.features.components.HeavyPaymentDaysCardScreen
 import com.appeks.duevox.features.components.IconBadgesScreen
 import com.appeks.duevox.features.components.IconChipsScreen
 import com.appeks.duevox.features.components.InfoBannerScreen
@@ -37,8 +39,10 @@ import com.appeks.duevox.features.components.CalendarScreen
 import com.appeks.duevox.features.components.SectionHeaderScreen
 import com.appeks.duevox.features.components.SelectableListScreen
 import com.appeks.duevox.features.components.OptionSelectorScreen
+import com.appeks.duevox.features.components.ProviderCardScreen
 import com.appeks.duevox.features.components.TabsScreen
 import com.appeks.duevox.features.components.TagsScreen
+import com.appeks.duevox.features.components.TimelineDaySectionScreen
 import com.appeks.duevox.features.components.ToggleScreen
 import com.appeks.duevox.features.components.TransactionCardsScreen
 import com.appeks.duevox.features.home.HomeScreen
@@ -166,6 +170,18 @@ private fun AppNavHost(
                 onOpenSectionHeader = {
                     navController.navigate(AppRoute.SectionHeader.route) { launchSingleTop = true }
                 },
+                onOpenCurrencyShareBar = {
+                    navController.navigate(AppRoute.CurrencyShareBar.route) { launchSingleTop = true }
+                },
+                onOpenProviderCard = {
+                    navController.navigate(AppRoute.ProviderCard.route) { launchSingleTop = true }
+                },
+                onOpenHeavyPaymentDaysCard = {
+                    navController.navigate(AppRoute.HeavyPaymentDaysCard.route) { launchSingleTop = true }
+                },
+                onOpenTimelineDaySection = {
+                    navController.navigate(AppRoute.TimelineDaySection.route) { launchSingleTop = true }
+                },
             )
         }
         composable(AppRoute.Buttons.route) { ButtonsScreen() }
@@ -191,11 +207,14 @@ private fun AppNavHost(
         composable(AppRoute.CalendarShowcase.route) { CalendarScreen() }
         composable(AppRoute.TransactionCards.route) { TransactionCardsScreen() }
         composable(AppRoute.SectionHeader.route) { SectionHeaderScreen() }
+        composable(AppRoute.CurrencyShareBar.route) { CurrencyShareBarScreen() }
+        composable(AppRoute.ProviderCard.route) { ProviderCardScreen() }
+        composable(AppRoute.HeavyPaymentDaysCard.route) { HeavyPaymentDaysCardScreen() }
+        composable(AppRoute.TimelineDaySection.route) { TimelineDaySectionScreen() }
         composable(AppRoute.Analytics.route) { AnalyticsScreen() }
         composable(AppRoute.Calendar.route) { CalendarTabScreen() }
         composable(AppRoute.Settings.route) {
             SettingsScreen(
-                onOpenDetails = { navController.navigate(AppRoute.SettingsDetails.route) },
                 onOpenComponents = {
                     navController.navigate(AppRoute.Components.route) { launchSingleTop = true }
                 },

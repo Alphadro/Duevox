@@ -212,8 +212,9 @@ fun AppTransactionCard(
     }
 }
 
+/** The 45dp leading frame (icon badge or logo image); also used by [AppProviderCard]. */
 @Composable
-private fun TransactionLeadingFrame(leading: AppTransactionLeading) {
+internal fun TransactionLeadingFrame(leading: AppTransactionLeading) {
     when (leading) {
         is AppTransactionLeading.Icon -> AppIconBadge(
             icon = leading.icon,

@@ -200,4 +200,76 @@
 
     <string name="swipe_action_pay">Pay</string>
     <string name="swipe_action_cancel">Cancel</string>
+    <string name="spending_breakdown_title">Spending Breakdown</string>
+    <string name="spending_breakdown_subs">Subs</string>
+    <string name="analytics_title">Analytics</string>
+    <string name="currency_share_label">%1$s %2$s (%3$s)</string>
+    <string name="button_open_currency_share_bar">Currency Share Bar</string>
+    <!-- Provider card (Analytics). The percent argument is the formatted percent, e.g. "14%". -->
+    <string name="provider_overspend_percent">↑%1$s</string>
+    <string name="provider_overspend_detail">%1$s higher than last month (+%2$s)</string>
+    <string name="provider_inactive_title">%1$s (Inactive)</string>
+    <string name="provider_inactive_detail">Saving potential: %1$s/mo</string>
+
+    <!-- Components page -->
+    <string name="button_open_provider_card">Provider Card</string>
+    <string name="analytics_alerts_and_spikes">Alerts &amp; Spikes</string>
+
+    <string name="monthly_trends_title">Monthly Trends</string>
+    <string name="monthly_trends_change_less">%1$s less than last month</string>
+    <string name="monthly_trends_change_more">%1$s more than last month</string>
+    <string name="monthly_trends_chart_description">Chart of spending this month compared with last month. Select a peak or a low point to see its price and date.</string>
+    <string name="trend_point_description">%1$s on %2$s</string>
+    <string name="ai_projection_title">AI Projection</string>
+    <string name="ai_projection_body">Based on your behavior, next month\'s estimate is %1$s (expected %2$s drop)</string>
+    <string name="change_card_increase">%1$s increase</string>
+    <string name="change_card_decrease">%1$s decrease</string>
+    <string name="analytics_top_expenses">Top Expenses</string>
+    <string name="calendar_total_due">Total Due in %1$s:</string>
+    <string name="calendar_due_summary">%1$d Remaining • %2$d Paid</string>
+    <string name="calendar_selected_day">Selected Day:</string>
+    <string name="calendar_heavy_payment_days_title">Heavy Payment Days</string>
+    <string name="calendar_heavy_payment_days_body">Highlighting is peak billing dates in sont each scheme</string>
+    <string name="button_open_heavy_payment_days_card">Heavy Payment Days Card</string>
+    <string name="calendar_timeline_tab_all">All</string>
+    <string name="calendar_timeline_tab_entertainment">Entertainment</string>
+    <string name="calendar_timeline_tab_utilities">Utilities</string>
+    <string name="calendar_timeline_tab_finance">Finance</string>
+    <string name="calendar_timeline_tab_insurance">Insurance</string>
+    <string name="calendar_timeline_tab_health">Health</string>
+    <string name="calendar_timeline_tab_living">Living</string>
+    <string name="calendar_timeline_title">Timeline &amp; Heavy Days</string>
+    <string name="calendar_timeline_day_header">%1$s • %2$s</string>
+    <string name="calendar_timeline_status_overdue">Overdue</string>
+    <string name="calendar_timeline_status_today">Today</string>
+    <string name="calendar_timeline_status_upcoming">UPcoming</string>
+    <string name="button_open_timeline_day_section">Timeline Day Section</string>
+    <string name="settings_language_voice_title">Language\n&amp; Voice</string>
+
+    <string name="settings_app_language">App Language</string>
+    <string name="settings_speech_recognition">Speech Recognition</string>
+    <string name="settings_language_value_sample">English (US)</string>
+    <string name="settings_offline_ready">Offline Ready</string>
+    <string name="settings_currency_rates_title">Currency\n&amp; Rates</string>
+    <string name="settings_primary_currency">Primary Currency</string>
+    <string name="settings_offline_rates">Offline Rates</string>
+    <string name="settings_widget_customizer_title">Widget Customizer Studio</string>
+    <string name="settings_widget_customizer_subtitle">Themes, Frosted Glass &amp; Dynamic Color</string>
+    <string name="settings_theme_mode">Theme Mode</string>
+    <string name="settings_theme_mode_subtitle">Choose your preferred appearance (Dark/Light mode)</string>
+    <string name="settings_personal_cloud_backup_title">Personal Cloud Backup</string>
+    <string name="settings_auto_backup">Auto-Backup</string>
+    <string name="settings_auto_backup_subtitle">Sync to personal Google Drive (AppDataFolder)</string>
+    <string name="settings_watch_ad_to_unlock">Watch Ad to Unlock</string>
+    <string name="settings_notification_battery">Notification &amp; Battery</string>
+    <string name="settings_reminders_battery_saver">Reminders &amp; Battery Saver</string>
+    <string name="settings_backup_drive_subtitle">Sync to personal Google Drive</string>
+    <string name="settings_fix">Fix</string>
+    <string name="settings_battery_optimization_restricted">Battery Optimization: Restricted</string>
+    <string name="settings_privacy_about_title">Privacy &amp; About</string>
+    <string name="settings_recommend_friends">Recommend DueVox to Friends</string>
+    <string name="settings_ad_privacy_options">Ad Privacy Options (UMP)</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_security">Security</string>
+    <string name="settings_app_version">DueVox for Android v2.0.7 (8) universal arm 64-v8a</string>
 </resources>

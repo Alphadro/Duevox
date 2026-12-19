@@ -44,6 +44,12 @@ enum class AppTagSize(val height: Dp) {
     Large(AppDimensions.TagHeightLarge),
 }
 
+/** Space between the start / end edge of an [AppTag] and its content. */
+enum class AppTagPadding(val horizontal: Dp) {
+    Default(AppDimensions.TagHorizontalPadding),
+    Wide(AppDimensions.TagHorizontalPaddingWide),
+}
+
 /**
  * Display-only tag: text, or a leading [icon] and text. It has no click action.
  *
@@ -57,6 +63,7 @@ fun AppTag(
     modifier: Modifier = Modifier,
     tone: AppTagTone = AppTagTone.Success,
     size: AppTagSize = AppTagSize.Small,
+    padding: AppTagPadding = AppTagPadding.Default,
     @DrawableRes icon: Int? = null,
 ) {
     val colors = MaterialTheme.appColors
@@ -78,7 +85,7 @@ fun AppTag(
         modifier = modifier
             .heightIn(min = size.height)
             .background(containerColor, AppShapes.Tag)
-            .padding(horizontal = AppDimensions.TagHorizontalPadding),
+            .padding(horizontal = padding.horizontal),
         horizontalArrangement = Arrangement.spacedBy(AppDimensions.TagContentSpacing),
         verticalAlignment = Alignment.CenterVertically,
     ) {

@@ -18,6 +18,15 @@ object AppShapes {
     /** Image in the leading frame of a transaction card. */
     val ItemImage = RoundedCornerShape(15.dp)
 
+    /** Legend badge of the spending breakdown card. Radius specified by the owner. */
+    val SpendingLegendBadge = RoundedCornerShape(5.dp)
+
+    /** Tooltip of the trend chart. Radius specified by the owner. */
+    val TrendTooltip = RoundedCornerShape(5.dp)
+
+    /** Currency share bar. Radius specified by the owner (15dp; at a 25dp height it is a pill). */
+    val CurrencyBar = RoundedCornerShape(15.dp)
+
     /** Progress bar: the track and the fill. */
     val ProgressBar = CircleShape
 
@@ -56,6 +65,9 @@ object AppShapes {
 
     /** Info banner; a percentage radius, so it stays a full pill at any width. */
     val InfoBanner = CircleShape
+
+    /** Warning banner. Radius specified by the owner (30dp; at a 35dp height it is a pill). */
+    val WarningBanner = RoundedCornerShape(30.dp)
 
     /** Dots of the page indicator. */
     val PageIndicatorDot = CircleShape

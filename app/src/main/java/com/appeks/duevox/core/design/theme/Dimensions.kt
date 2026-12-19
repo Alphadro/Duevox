@@ -1,5 +1,6 @@
 package com.appeks.duevox.core.design.theme
 
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /** Central dimension tokens. */
@@ -72,6 +73,12 @@ object AppDimensions {
     val TagHeightMedium = 22.dp
     val TagHeightLarge = 23.dp
     val TagHorizontalPadding = 5.dp
+
+    /**
+     * Wider horizontal padding for a short text-only tag such as "Fix". Requested by the
+     * project owner as "a bit more"; 8dp is an estimate. TODO(designer): confirm or replace.
+     */
+    val TagHorizontalPaddingWide = 8.dp
     val TagContentSpacing = 5.dp
     /** Reduced from 15dp so the icon does not dominate the tag text. */
     val TagIconSize = 14.dp
@@ -123,7 +130,7 @@ object AppDimensions {
     // TODO(designer): estimated from the reference image; confirm or replace.
     val SwipeActionIconSize = 14.dp
 
-    // TODO(designer): estimated; the owner asked for the icon to sit closer to the label.
+    /** Gap between the icon and the label of a swipe action button. Set by the owner. */
     val SwipeActionContentSpacing = 2.dp
 
     // ---- Section header ----
@@ -154,6 +161,165 @@ object AppDimensions {
 
     // TODO(designer): estimated from the reference image; confirm or replace.
     val ExpensesVisibilityIconSize = 20.dp
+
+    // ---- Main screen header ----
+    /**
+     * Visible gap between the main header and the content under it. Requested by the project
+     * owner as 10dp (the Home section gap), which is not on the [AppSpacing] scale; replace it
+     * with a token once the designer confirms the value.
+     */
+    val MainHeaderContentGap = 10.dp
+
+    /**
+     * Top padding for content placed right under the main header. The header chips reserve a
+     * 48dp touch target around a 35dp shape, so this is the visible gap minus that transparent
+     * inset below the chips.
+     */
+    val MainHeaderContentPadding: Dp
+        get() = MainHeaderContentGap - (MinTouchTarget - ChipHeight) / 2
+
+    // ---- Spending breakdown card ----
+    /** Minimum height of the card. Specified by the design. */
+    val SpendingCardHeight = 188.dp
+
+    /** Side of the legend badge (icon square). Specified by the design: 20 x 20. */
+    val SpendingLegendBadgeSize = 20.dp
+
+    /** Gap between the legend badge and its label. Specified by the owner. */
+    val SpendingLegendLabelGap = 5.dp
+
+    /** Gap between the total amount and the first legend row. Specified by the owner. */
+    val SpendingTotalLegendGap = 15.dp
+
+    // TODO(designer): estimated from the reference image; confirm or replace each of these.
+    val SpendingChartSize = 125.dp
+    val SpendingChartThickness = 31.dp
+    val SpendingChartDepth = 3.dp
+    val SpendingLegendIconSize = 12.dp
+
+    /**
+     * Largest corner radius of a donut slice. The chart lowers it for every slice when a thin slice
+     * cannot fit it, so all slices keep the same radius.
+     */
+    val SpendingChartSliceCornerRadius = 5.dp
+
+    /** Gap between two neighbouring donut slices, measured along the middle of the ring. */
+    val SpendingChartSliceGap = 3.dp
+
+    // ---- Currency share bar ----
+    /** Height of the bar. Specified by the owner. */
+    val CurrencyBarHeight = 25.dp
+
+    // ---- Provider card (Analytics) ----
+    // The 45dp leading frame and the 45dp Cancel button height reuse IconBadgeSizeLarge.
+
+    /**
+     * Space between the card edge and its rows, on all four sides. TODO(designer): measured
+     * from the reference image; it is not on the [AppSpacing] scale. Confirm or replace.
+     */
+    val ProviderCardPadding = 14.dp
+
+    /** Gap between the leading frame of a provider row and its text. Specified by the owner. */
+    val ProviderItemContentSpacing = 10.dp
+
+    /** Width of the Cancel button of an inactive provider row. Specified by the owner. */
+    val ProviderCancelButtonWidth = 62.dp
+
+    /** Divider between two provider rows: width and height. Specified by the owner. */
+    val ProviderDividerWidth = 280.dp
+    val ProviderDividerHeight = 1.dp
+
+    /**
+     * Space between the start edge of the rows and the start of the divider: it begins a little
+     * after the leading frame. TODO(designer): the 4dp past the frame is measured from the
+     * reference image. Confirm or replace.
+     */
+    val ProviderDividerStartInset = IconBadgeSizeLarge + 4.dp
+
+    /** Rise arrow before the percent of an overspend row. TODO(designer): estimated; confirm. */
+    val ProviderRiseIconSize = 8.dp
+
+    /**
+     * Gap between the rise arrow and the percent. TODO(designer): about 2dp measured from the
+     * reference image, which is below the [AppSpacing] scale. Confirm or replace.
+     */
+    val ProviderRiseIconGap = 2.dp
+
+    // ---- Change card (Analytics): height, margins and text gap specified by the owner ----
+    // The reference width is 176dp; the card takes its real width from its parent.
+
+    /** Height of the change card. Specified by the owner. */
+    val ChangeCardHeight = 70.dp
+
+    /**
+     * Space between the start edge of a change card and its leading square. It equals the space
+     * above and below the square, so the square keeps the same margin on the start, top and
+     * bottom sides. Specified by the owner as 12dp ([AppSpacing.Sm]).
+     */
+    val ChangeCardLeadingInset = AppSpacing.Sm
+
+    /** Side of the leading square: the card height minus the margin above and below it (46dp). */
+    val ChangeCardLeadingSize = ChangeCardHeight - ChangeCardLeadingInset * 2
+
+    /** Gap between the leading square and the texts. Specified by the owner. */
+    val ChangeCardContentSpacing = 10.dp
+
+    /** Arrow before the change text. TODO(designer): estimated from the reference; confirm. */
+    val ChangeCardArrowSize = 8.dp
+
+    /**
+     * Gap between the arrow and the change text. TODO(designer): about 2dp measured from the
+     * reference image, which is below the [AppSpacing] scale. Confirm or replace.
+     */
+    val ChangeCardArrowGap = 2.dp
+
+    // ---- Due summary card (Calendar): height specified by the owner ----
+
+    /** Height of the due summary card. Specified by the owner; a minimum, so it can grow with font scale. */
+    val DueSummaryCardHeight = 76.dp
+
+    /** Side of the illustration at the end of the card. TODO(designer): estimated from the reference; confirm. */
+    val DueSummaryImageSize = 64.dp
+
+    // ---- Heavy payment days card (Calendar timeline): height specified by the owner ----
+
+    /** Height of the heavy payment days card. Specified by the owner; a minimum, so it can grow with font scale. */
+    val HeavyPaymentDaysCardHeight = 76.dp
+
+    // TODO(designer): estimated from the reference image; confirm or replace each of these.
+    val HeavyPaymentDaysIconSize = 24.dp
+    val HeavyPaymentDaysChevronSize = 10.dp
+
+    // ---- Timeline (Calendar): NOT specified, measured from the reference image ----
+    // TODO(designer): confirm or replace each of these.
+
+    /** Dot that starts every day of the timeline. */
+    val TimelineDotSize = 10.dp
+
+    /** Vertical line that runs beside the cards of a day, under its dot. */
+    val TimelineLineWidth = 2.dp
+
+    /**
+     * Gap between the heading of a day (dot and date text) and its first card. Specified by the
+     * owner as 5dp, which is not on the [AppSpacing] scale; replace it with a token once the
+     * designer confirms the value. The gap between two cards stays [TransactionCardSpacing].
+     */
+    val TimelineHeaderCardsGap = 5.dp
+
+    /**
+     * Gap between the last card of a day and the heading of the next day. Specified by the owner
+     * as 5dp, which is not on the [AppSpacing] scale; replace it with a token once the designer
+     * confirms the value.
+     */
+    val TimelineDaysGap = 5.dp
+
+    // ---- Calendar month card (Calendar): height specified by the owner ----
+
+    /**
+     * Height of the card around the month calendar. Specified by the owner; a minimum, because a
+     * month that spans six weeks is 40dp taller than the five-week month the 312dp is made for.
+     */
+    val CalendarCardHeight = 312.dp
 
     // ---- Number circle: specified by the design ----
     val NumberCircleSize = 30.dp
@@ -241,6 +407,13 @@ object AppDimensions {
     val TabHorizontalPadding = 10.dp
 
     /**
+     * Space on each side of the text inside the selected piece. It is wider than
+     * [TabHorizontalPadding], so the selected tab is roomier than the others.
+     * TODO(designer): requested by the owner as "more padding", the value is an estimate.
+     */
+    val TabSelectedHorizontalPadding = 16.dp
+
+    /**
      * Corner radius of every tab piece. It is larger than half of [TabHeight], so the pieces
      * are full pills (the effective radius is half the height).
      */
@@ -270,6 +443,131 @@ object AppDimensions {
     // TODO(designer): confirm or replace each of these.
     val BottomBarShadowElevation = 8.dp
     val BottomBarTopEdgeLineWidth = 1.dp
+
+    // ---- Monthly trends card: specified by the owner ----
+    val TrendsCardHeight = 162.dp
+    val TrendsCardVerticalPadding = 15.dp
+    val TrendsBadgeHeight = 24.dp
+    val TrendsHeaderChartGap = 30.dp
+
+    /** Plot height derived from the card height, so the card stays 162dp tall at the default font scale. */
+    val TrendsChartHeight =
+        TrendsCardHeight - TrendsCardVerticalPadding * 2 - TrendsBadgeHeight - TrendsHeaderChartGap
+
+    // ---- Trend chart: specified by the owner ----
+    val TrendPreviousLineWidth = 2.dp
+    val TrendTooltipHeight = 35.dp
+
+    /** Space between the tooltip text and the tooltip edge, on each side. The width follows the text. */
+    val TrendTooltipHorizontalPadding = 10.dp
+
+    // ---- Trend chart: NOT specified, measured from the reference image ----
+    // TODO(designer): confirm or replace each of these.
+    val TrendLineWidth = 2.5.dp
+    val TrendPreviousDashLength = 6.dp
+    val TrendPreviousDashGap = 4.dp
+    val TrendPointSize = 8.dp
+    val TrendPointRingWidth = 2.dp
+
+    /** Down arrow of the change badge; smaller than the standard tag icon. */
+    val TrendsBadgeIconSize = 10.dp
+
+    /** The tooltip starts this far to the end of the point's center. */
+    val TrendTooltipAnchorGap = 7.dp
+
+    /** The tooltip's top edge sits this far above the point's center (when it opens downward). */
+    val TrendTooltipAnchorOverlap = 3.dp
+    // ---- AI projection card: specified by the owner ----
+    val AiProjectionCardHeight = 76.dp
+    val AiProjectionIconSize = 50.dp
+
+    /** Space between the card edge and the icon, at the start, top and bottom (76 = 13 + 50 + 13). */
+    val AiProjectionCardPadding = 13.dp
+
+    // ---- AI projection card: NOT specified, measured from the reference image ----
+    // TODO(designer): confirm or replace.
+    val AiProjectionChevronSize = 8.dp
+
+    // ---- Setting card (Settings): height, margins and text gap specified by the owner ----
+
+    /** Height of the setting card; a minimum, so it can grow with large font scales. */
+    val SettingCardHeight = 70.dp
+
+    /** Space between the start edge of a setting card and its icon badge. */
+    val SettingCardLeadingInset = 13.dp
+
+    /** Gap between the icon badge and the texts. */
+    val SettingCardContentSpacing = 10.dp
+
+    // ---- Setting card: NOT specified, measured from the reference image ----
+    // TODO(designer): confirm or replace.
+    /** Size of every chevron on the Settings screen: down, forward and the promo card's. */
+    val SettingCardChevronSize = 10.dp
+
+    // ---- Settings group card (Language & Voice): size and margins specified by the owner ----
+
+    /** Space between the start / end edge of the group card and the setting cards inside it. */
+    val SettingsGroupCardContentInset = 15.dp
+
+    /** Gap between two setting cards inside a group card. */
+    val SettingsGroupCardItemSpacing = 5.dp
+
+    /** Space between the last setting card and the bottom edge of the group card. */
+    val SettingsGroupCardBottomInset = 10.dp
+
+    /**
+     * Minimum height of the group card header (title and illustration). With two setting cards
+     * the whole card is 262dp: 107 + 70 + 5 + 70 + 10. A group with more cards grows. The
+     * illustration is clipped to the header and never goes behind the setting cards.
+     */
+    val SettingsGroupCardHeaderHeight = 107.dp
+
+    /**
+     * Visible gap between two group cards on the Settings screen. Requested by the project
+     * owner as 10dp, which is not on the [AppSpacing] scale; replace it with a token once the
+     * designer confirms the value.
+     */
+    val SettingsGroupSpacing = 10.dp
+
+    /**
+     * Visible gap between the last card above a section title and the title itself on the
+     * Settings screen (for example "Personal Cloud Backup"). Specified by the owner as 25dp,
+     * which is not on the [AppSpacing] scale; replace it with a token once the designer
+     * confirms the value.
+     */
+    val SettingsSectionTitleSpacing = 25.dp
+
+    // ---- Promo card (Settings, Widget Customizer Studio): height and margins specified by the owner ----
+
+    /** Height of the promo card; a minimum, so it can grow with large font scales. */
+    val PromoCardHeight = 76.dp
+
+    /** Space between the start edge of the promo card and its image, and between the texts and the end edge. */
+    val PromoCardHorizontalInset = 15.dp
+
+    /** Gap between the image and the texts. */
+    val PromoCardContentSpacing = 10.dp
+
+    // ---- Promo card: NOT specified, measured from the reference image ----
+    // TODO(designer): confirm or replace.
+    val PromoCardImageSize = 50.dp
+
+    // ---- Warning banner (Settings, Battery Optimization): height specified by the owner ----
+
+    /** Height of the warning banner; a minimum, so it can grow with large font scales. */
+    val WarningBannerHeight = 35.dp
+
+    // ---- Warning banner: NOT specified, measured from the reference image ----
+    // TODO(designer): confirm or replace.
+    val WarningBannerIconSize = 16.dp
+
+    // ---- Settings links card (Privacy & About): height specified by the owner ----
+
+    /**
+     * Height of the settings links card with four rows; a minimum, so it can grow with large
+     * font scales. The rows are spread evenly between the [AppSpacing.Lg] insets.
+     */
+    val SettingsLinksCardHeight = 214.dp
 }
 
 /** Central opacity tokens. */
@@ -366,4 +664,51 @@ object AppOpacity {
 
     /** Both ends of the selected bottom navigation indicator line fade out to this (`brandPrimary`). */
     const val BottomBarIndicatorEdge = 0f
+
+    /** Background of a spending breakdown legend badge (the category color). Specified by the design. */
+    const val SpendingLegendBadgeFill = 0.10f
+
+    /** Divider between the rows of the provider card (`brandPrimary`). Specified by the owner. */
+    const val ProviderDivider = 0.10f
+
+    /** Darkening of the side wall of the 3D donut chart (`contentPrimary`). TODO(designer): estimated. */
+    const val SpendingChartSideShade = 0.25f
+
+    /** Dashed line of the previous month in the trend chart (`contentPrimary`). Specified by the owner. */
+    const val TrendPreviousLine = 0.10f
+
+    /** Area under the current month line: fades from the line down to nothing (`brandPrimary`). Specified by the owner. */
+    const val TrendAreaTop = 0.20f
+    const val TrendAreaBottom = 0f
+
+    /** Chevron of the AI projection card (`onBrand`). TODO(designer): estimated from the reference. */
+    const val AiProjectionChevron = 0.5f
+
+    /** Fill of the due summary card (`brandPrimary`). Specified by the owner. */
+    const val DueSummaryFill = 0.10f
+
+    /** Border of the due summary card (`brandPrimary`). Specified by the owner. */
+    const val DueSummaryBorder = 0.20f
+
+    /**
+     * Fill of the heavy payment days card, left to right: `warningLight` at the start and
+     * `chartPink` at the end. Specified by the owner.
+     */
+    const val HeavyPaymentDaysFillStart = 0.50f
+    const val HeavyPaymentDaysFillEnd = 0.30f
+
+    /** Chevron of the heavy payment days card (`contentPrimary`). Specified by the owner. */
+    const val HeavyPaymentDaysChevron = 0.5f
+
+    /** Vertical line of the timeline (`contentPrimary`). TODO(designer): estimated from the reference. */
+    const val TimelineLine = 0.20f
+
+    /** Subtitle of the setting card (`contentPrimary`). Specified by the owner. */
+    const val SettingCardSubtitle = 0.5f
+
+    /** Forward chevron of the setting card (`contentPrimary`). Specified by the owner. */
+    const val SettingCardForwardChevron = 0.5f
+
+    /** Stroke of the warning banner (`contentPrimary`). Specified by the owner. */
+    const val WarningBannerBorder = 0.05f
 }

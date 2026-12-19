@@ -152,3 +152,32 @@ private fun horizontalFade(
         if (layoutDirection == LayoutDirection.Ltr) stops else stops.reversed(),
     )
 }
+
+/**
+ * Fill of the heavy payment days card: horizontal, `warningLight` at
+ * [AppOpacity.HeavyPaymentDaysFillStart] to `chartPink` at [AppOpacity.HeavyPaymentDaysFillEnd].
+ * It starts on the icon side, so it mirrors in RTL.
+ */
+fun AppColors.heavyPaymentDaysGradient(layoutDirection: LayoutDirection): Brush {
+    val stops = listOf(
+        warningLight.copy(alpha = AppOpacity.HeavyPaymentDaysFillStart),
+        chartPink.copy(alpha = AppOpacity.HeavyPaymentDaysFillEnd),
+    )
+    return Brush.horizontalGradient(
+        if (layoutDirection == LayoutDirection.Ltr) stops else stops.reversed(),
+    )
+}
+
+/**
+ * Area under the current month line of the trend chart: `brandPrimary` at [AppOpacity.TrendAreaTop]
+ * at [top] (the highest point of the line), fading to [AppOpacity.TrendAreaBottom] at [bottom].
+ * Both are pixel positions in the drawing area.
+ */
+fun AppColors.trendAreaGradient(top: Float, bottom: Float): Brush = Brush.verticalGradient(
+    colors = listOf(
+        brandPrimary.copy(alpha = AppOpacity.TrendAreaTop),
+        brandPrimary.copy(alpha = AppOpacity.TrendAreaBottom),
+    ),
+    startY = top,
+    endY = bottom,
+)
